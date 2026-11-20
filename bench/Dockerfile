@@ -17,5 +17,5 @@ ENV UNIXBENCH=/opt/byte-unixbench/UnixBench
 
 WORKDIR /bench
 COPY bench.sh stream.c ./
-RUN chmod +x bench.sh
+RUN sed -i 's/\r$//' bench.sh stream.c && chmod +x bench.sh
 ENTRYPOINT ["./bench.sh"]

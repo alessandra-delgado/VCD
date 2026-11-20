@@ -1,0 +1,48 @@
+label=aci server=none runs=5 dur=60 tests=cpu mem disk unixbench
+notes=azure ACI spaincentral, 4 vcpu, 8g
+date_utc=2026-11-20 14:35:49
+--- system
+Linux SandboxHost-639307821057712358 6.1.158.2-microsoft-standard #1 SMP Tue Nov 25 00:36:57 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+virt=unknown
+os=Ubuntu 24.04.5 LTS
+governor=n/a
+epp=n/a
+no_turbo=n/a
+--- cpu/mem
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      2
+Hypervisor vendor:                       Microsoft
+Virtualization type:                     full
+cpu_flags_virt=hypervisor 
+               total        used        free      shared  buff/cache   available
+Mem:            7962         254        7812           0          47        7707
+--- disk (testdir=/bench/bench_data fs=overlay direct_io=1)
+overlay          50G  188K   47G   1% /
+NAME   SIZE ROTA MODEL
+sda   77.4M    1 Virtual Disk    
+sdb    784K    1 Virtual Disk    
+sdc     50G    1 Virtual Disk    
+sdd    2.7M    1 Virtual Disk    
+sde    112K    1 Virtual Disk    
+sdf    2.7M    1 Virtual Disk    
+sdg    112K    1 Virtual Disk    
+sdh      3M    1 Virtual Disk    
+sdi     60K    1 Virtual Disk    
+sdj    2.1M    1 Virtual Disk    
+sdk    4.4M    1 Virtual Disk    
+sdl   21.8M    1 Virtual Disk    
+sdm    6.1M    1 Virtual Disk    
+sdn  469.6M    1 Virtual Disk    
+sdo   84.5M    1 Virtual Disk    
+--- network (nic=)
+--- tool versions
+sysbench: sysbench 1.0.20
+fio: fio-3.36
+iperf3: iperf 3.16 (cJSON 1.7.15)
+iozone: Version $Revision: 3.506 $
+power_profile=n/a (expected performance)
+sysbench_mem_scope=local block=256M
+stream_elems=40000000 (each array 305 MiB)
+fio_engine=libaio (big-block depth=8, random depth=32)
