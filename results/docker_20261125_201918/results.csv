@@ -1,0 +1,9 @@
+test,run,metric,value
+cpu_t1,1,events_per_sec,1042.16
+cpu_t1,1,lat_avg_ms,0.9587116368286445
+cpu_t1,1,lat_p95_ms,1.30
+cpu_t1,1,steal_pct,0
+cpu_t4,1,events_per_sec,2745.60
+cpu_t4,1,lat_avg_ms,1.4553397233681145
+cpu_t4,1,lat_p95_ms,1.82
+cpu_t4,1,steal_pct,0

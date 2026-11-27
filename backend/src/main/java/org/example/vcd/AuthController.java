@@ -29,6 +29,7 @@ public class AuthController {
             userRepository.save(new User("admin", "vcd2026!"));
         }
 
+
         Optional<User> user = userRepository.findByUsername(username);
         if (user.isPresent() && user.get().get_password().equals(password)) {
             session.setAttribute("logUser", username);

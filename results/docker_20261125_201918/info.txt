@@ -1,0 +1,33 @@
+label=docker server=none runs=1 dur=3 tests=cpu
+notes=docker native, 4 cpus pinned, 8g
+date_utc=2026-11-25 20:19:18
+--- system
+Linux Terminator2000 6.1.0-54-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.190-1 (2026-10-16) x86_64 x86_64 x86_64 GNU/Linux
+virt=unknown
+os=Ubuntu 24.04.5 LTS
+governor=powersave
+epp=balance_performance
+no_turbo=0
+--- cpu/mem
+CPU(s):                                  12
+Model name:                              12th Gen Intel(R) Core(TM) i5-12450H
+Thread(s) per core:                      2
+Core(s) per socket:                      8
+CPU(s) scaling MHz:                      53%
+CPU max MHz:                             4400.0000
+CPU min MHz:                             400.0000
+Virtualization:                          VT-x
+cpu_flags_virt=vmx 
+               total        used        free      shared  buff/cache   available
+Mem:           15717        7385        5134        1011        3996        8331
+--- disk (testdir=/bench/bench_data fs=ext4 direct_io=1)
+/dev/nvme0n1p2  467G  203G  241G  46% /bench/bench_data
+NAME      SIZE ROTA MODEL
+nvme0n1 476.9G    0 WD PC SN740 SDDPNQD-512G-1127           
+--- network (nic=)
+--- tool versions
+sysbench: sysbench 1.0.20
+fio: fio-3.36
+iperf3: iperf 3.16 (cJSON 1.7.15)
+iozone: Version $Revision: 3.506 $
+power_profile=n/a (expected performance)
