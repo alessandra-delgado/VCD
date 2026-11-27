@@ -2,20 +2,18 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Dashboard</title>
+    <title>Stressing</title>
 </head>
 <body>
 <nav>
-    <a href="/dashboard">Dashboard</a>
+    <a href="/stressing">Stressing</a>
     <a href="/benchmark">Benchmark</a>
     <a href="/compare">Compare</a>
     <a href="/logout"> Exit</a>
 </nav>
 
-    <h1>Dashboard</h1>
-    <p>Statut : No benchmark running</p>
-
-    <form method="post" action="/stress">
+    <h1>Stressing</h1>
+    <form method="post" action="/stressing">
         <label>Duration (s): <input type="number" name="seconds" value="10" min="1" max="60"></label>
         <label>Threads: <input type="number" name="threads" value="4" min="1" max="16"></label>
         <button type="submit">Stress CPU</button>

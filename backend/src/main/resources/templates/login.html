@@ -20,5 +20,7 @@
     <br>
     <button type="submit">Login</button>
   </form>
+  <p th:if="${param.registered}" style="color: green;">Account created! You can log in.</p>
+  <p>Don't have an account? <a href="/register">Register here</a></p>
 </body>
 </html>

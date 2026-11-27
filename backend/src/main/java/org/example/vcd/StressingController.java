@@ -12,27 +12,23 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 @Controller
-/* This file controle web pages*/
-public class DashboardController {
+public class StressingController {
 
-    private String statut = "No benchmark running";
-    private String laucn_date = "Never";
+    private static volatile double sink;
 
-    @GetMapping("/dashboard")
-    public String display_dashboard(HttpSession session, Model model){
+    @GetMapping("/stressing")
+    public String display_stressing(HttpSession session, Model model) {
         String logUser = (String) session.getAttribute("logUser");
         if (logUser == null) {
             return "redirect:/login";
         }
 
         model.addAttribute("username", logUser);
-        model.addAttribute("status", statut);
-        model.addAttribute("lastLaunch", laucn_date);
-        return "dashboard";
-        /*So we acces to dashboard.html*/
+        return "stressing";
+        /* So we access stressing.html */
     }
 
-    @PostMapping("/stress")
+    @PostMapping("/stressing")
     public String stressCpu(@RequestParam(defaultValue = "5") int seconds,
                             @RequestParam(defaultValue = "4") int threads,
                             RedirectAttributes redirectAttributes) {
@@ -45,11 +41,12 @@ public class DashboardController {
                 while (System.currentTimeMillis() < endTime) {
                     x += Math.sqrt(Math.random());
                 }
+                sink = x;
             });
         }
         pool.shutdown();
         redirectAttributes.addFlashAttribute("stressMsg",
                 "CPU stress started (" + threads + " threads for " + seconds + "s)");
-        return "redirect:/dashboard";
+        return "redirect:/stressing";
     }
 }
