@@ -1,5 +1,6 @@
 package org.example.vcd;
 
+import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -18,23 +19,29 @@ public class AuthController {
     }
 
     @GetMapping("/login")
-    public String displayLogin(){
+    public String displayLogin() {
         return "login";
     }
 
     @PostMapping("/login")
-    public String verifyLogin(@RequestParam String username, @RequestParam String password, Model model){
-        /*Model: Transport data java into html page */
-        if (userRepository.count() ==0){
+    public String verifyLogin(@RequestParam String username, @RequestParam String password, HttpSession session, Model model) {
+        if (userRepository.findByUsername("admin").isEmpty()) {
             userRepository.save(new User("admin", "vcd2026!"));
         }
-        /* In SQL table*/
+
         Optional<User> user = userRepository.findByUsername(username);
-        if (user.isPresent() && user.get().get_password().equals(password)){
+        if (user.isPresent() && user.get().get_password().equals(password)) {
+            session.setAttribute("logUser", username);
             return "redirect:/dashboard";
-        }else{
+        } else {
             model.addAttribute("error", "Id or password incorect");
             return "login";
         }
+    }
+
+    @GetMapping("/logout")
+    public String logout(HttpSession session) {
+        session.invalidate();
+        return "redirect:/login";
     }
 }
