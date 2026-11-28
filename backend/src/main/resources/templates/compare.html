@@ -1,155 +1,260 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Compare</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}" />
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-</head>
-<body>
-<nav>
-    <a href="/stressing">Stressing</a>
-    <a href="/benchmark">Benchmark</a>
-    <a href="/compare">Compare</a>
-    <a href="/logout">Exit</a>
-</nav>
-<h1>Compare Benchmark Results</h1>
+  </head>
+  <body class="app">
+    <th:block th:replace="~{fragments :: decor}"></th:block>
 
-<form method="get" action="/compare">
-    <label for="mode">Mode:</label>
-    <select id="mode" name="mode" onchange="this.form.submit()">
-        <option value="ALL" th:selected="${mode == 'ALL'}">All</option>
-        <option value="Local" th:selected="${mode == 'Local'}">Local</option>
-        <option value="Remote" th:selected="${mode == 'Remote'}">Remote</option>
-    </select>
+    <div class="shell">
+      <aside th:replace="~{fragments :: sidebar('compare')}"></aside>
 
-    <label for="category">Category:</label>
-    <select id="category" name="category" onchange="this.form.submit()">
-        <option value="ALL" th:selected="${category == 'ALL'}">All</option>
-        <option value="CPU" th:selected="${category == 'CPU'}">CPU</option>
-        <option value="Memory" th:selected="${category == 'Memory'}">Memory</option>
-        <option value="Storage" th:selected="${category == 'Storage'}">Storage</option>
-        <option value="Network" th:selected="${category == 'Network'}">Network</option>
-    </select>
+      <main class="content" id="card" data-page="compare">
+        <!-- Filters -->
+        <section class="panel">
+          <div class="panel-head"><h2>Compare Benchmark Results</h2></div>
 
-    <fieldset>
-        <legend>Select runs to compare:</legend>
-        <label th:each="r : ${availableRuns}" style="display: inline-block; margin-right: 15px;">
-            <input type="checkbox"
-                   name="selectedRuns"
-                   th:value="${r.folderName}"
-                   th:checked="${#lists.contains(selectedRuns, r.folderName)}"
-                   onchange="this.form.submit()">
-            <span th:text="${r.label + ' [' + r.mode + '] (' + r.dateUtc + ')'}">Run</span>
-        </label>
-    </fieldset>
-</form>
+          <form method="get" action="/compare">
+            <div class="filters">
+              <div class="field">
+                <label for="mode">Mode</label>
+                <select id="mode" name="mode" onchange="this.form.submit()">
+                  <option value="ALL" th:selected="${mode == 'ALL'}">
+                    All
+                  </option>
+                  <option value="Local" th:selected="${mode == 'Local'}">
+                    Local
+                  </option>
+                  <option value="Remote" th:selected="${mode == 'Remote'}">
+                    Remote
+                  </option>
+                </select>
+              </div>
 
-
-
-
-
-<p th:if="${#lists.isEmpty(comparedRuns)}">No benchmark runs selected or available.</p>
-
-<div th:if="${!#lists.isEmpty(comparedRuns)}">
-    <!-- Storage Chart -->
-    <div th:if="${category == 'ALL' or category == 'Storage'}" style="max-width: 900px; margin-bottom: 30px;">
-        <h2>Storage Bandwidth Comparison (FIO - Direct I/O)</h2>
-        <canvas id="storageChart"></canvas>
-    </div>
-
-    <!-- Memory Chart -->
-    <div th:if="${category == 'ALL' or category == 'Memory'}" style="max-width: 900px; margin-bottom: 30px;">
-        <h2>Memory Bandwidth Comparison (STREAM Benchmark - Max Threads)</h2>
-        <canvas id="memoryChart"></canvas>
-    </div>
-
-    <!-- CPU Chart -->
-    <div th:if="${category == 'ALL' or category == 'CPU'}" style="max-width: 900px; margin-bottom: 30px;">
-        <h2>CPU Performance Comparison (Sysbench Events per Second)</h2>
-        <canvas id="cpuChart"></canvas>
-    </div>
-
-    <!-- Network Charts -->
-    <div th:if="${category == 'ALL' or category == 'Network'}" style="max-width: 900px; margin-bottom: 30px;">
-        <h2>Network Performance Comparison (iPerf)</h2>
-        <div style="display: flex; gap: 20px; flex-wrap: wrap;">
-            <div style="flex: 1; min-width: 400px;">
-                <canvas id="netTcpChart"></canvas>
+              <div class="field">
+                <label for="category">Category</label>
+                <select
+                  id="category"
+                  name="category"
+                  onchange="this.form.submit()"
+                >
+                  <option value="ALL" th:selected="${category == 'ALL'}">
+                    All
+                  </option>
+                  <option value="CPU" th:selected="${category == 'CPU'}">
+                    CPU
+                  </option>
+                  <option value="Memory" th:selected="${category == 'Memory'}">
+                    Memory
+                  </option>
+                  <option
+                    value="Storage"
+                    th:selected="${category == 'Storage'}"
+                  >
+                    Storage
+                  </option>
+                  <option
+                    value="Network"
+                    th:selected="${category == 'Network'}"
+                  >
+                    Network
+                  </option>
+                </select>
+              </div>
             </div>
-            <div style="flex: 1; min-width: 400px;">
-                <canvas id="netUdpChart"></canvas>
+
+            <fieldset class="runs">
+              <legend>Select runs to compare</legend>
+              <label class="check" th:each="r : ${availableRuns}">
+                <input
+                  type="checkbox"
+                  name="selectedRuns"
+                  th:value="${r.folderName}"
+                  th:checked="${#lists.contains(selectedRuns, r.folderName)}"
+                  onchange="this.form.submit()"
+                />
+                <span
+                  th:text="${r.label + ' [' + r.mode + '] (' + r.dateUtc + ')'}"
+                  >Run</span
+                >
+              </label>
+            </fieldset>
+          </form>
+        </section>
+
+        <p class="panel empty" th:if="${#lists.isEmpty(comparedRuns)}">
+          No benchmark runs selected or available ⛄
+        </p>
+
+        <th:block th:if="${!#lists.isEmpty(comparedRuns)}">
+          <!-- Storage Chart -->
+          <section
+            class="panel chart-box"
+            th:if="${category == 'ALL' or category == 'Storage'}"
+          >
+            <h2>Storage Bandwidth Comparison (FIO - Direct I/O)</h2>
+            <canvas id="storageChart"></canvas>
+          </section>
+
+          <!-- Memory Chart -->
+          <section
+            class="panel chart-box"
+            th:if="${category == 'ALL' or category == 'Memory'}"
+          >
+            <h2>
+              Memory Bandwidth Comparison (STREAM Benchmark - Max Threads)
+            </h2>
+            <canvas id="memoryChart"></canvas>
+          </section>
+
+          <!-- CPU Chart -->
+          <section
+            class="panel chart-box"
+            th:if="${category == 'ALL' or category == 'CPU'}"
+          >
+            <h2>CPU Performance Comparison (Sysbench Events per Second)</h2>
+            <canvas id="cpuChart"></canvas>
+          </section>
+
+          <!-- Network Charts -->
+          <section
+            class="panel chart-box"
+            th:if="${category == 'ALL' or category == 'Network'}"
+          >
+            <h2>Network Performance Comparison (iPerf)</h2>
+            <div class="grid-2">
+              <div><canvas id="netTcpChart"></canvas></div>
+              <div><canvas id="netUdpChart"></canvas></div>
             </div>
-        </div>
+          </section>
+        </th:block>
+      </main>
     </div>
-</div>
 
-<script th:inline="javascript">
-    const runs = /*[[${comparedRuns}]]*/ [];
-    const palette = ["#4d4d4d", "#e377c2", "#9467bd", "#e9e916", "#17becf", "#2ca02c", "#ff7f0e", "#1f77b4"];
+    <div id="toast" role="status"></div>
 
-    function findMetricMean(run, testName, metricName) {
-        const m = run.metrics.find(item => item.test === testName && item.metric === metricName);
+    <script th:inline="javascript">
+      const runs = /*[[${comparedRuns}]]*/ [];
+      const palette = [
+        "#4d4d4d",
+        "#e377c2",
+        "#9467bd",
+        "#e9e916",
+        "#17becf",
+        "#2ca02c",
+        "#ff7f0e",
+        "#1f77b4",
+      ];
+
+      function findMetricMean(run, testName, metricName) {
+        const m = run.metrics.find(
+          (item) => item.test === testName && item.metric === metricName,
+        );
         return m ? m.mean : 0;
-    }
+      }
 
-    function findMaxStreamMean(run, metricName) {
+      function findMaxStreamMean(run, metricName) {
         const matches = run.metrics
-            .filter(item => item.test.startsWith("stream_t") && item.metric === metricName)
-            .sort((a, b) => b.test.localeCompare(a.test));
+          .filter(
+            (item) =>
+              item.test.startsWith("stream_t") && item.metric === metricName,
+          )
+          .sort((a, b) => b.test.localeCompare(a.test));
         return matches.length > 0 ? matches[0].mean : 0;
-    }
+      }
 
-    function renderGroupedBarChart(canvasId, labels, yAxisTitle, valueExtractor) {
+      function renderGroupedBarChart(
+        canvasId,
+        labels,
+        yAxisTitle,
+        valueExtractor,
+      ) {
         const canvas = document.getElementById(canvasId);
         if (!canvas || runs.length === 0) return;
 
         const datasets = runs.map((run, idx) => ({
-            label: `${run.label} (${run.folderName})`,
-            data: labels.map((_, labelIdx) => valueExtractor(run, labelIdx)),
-            backgroundColor: palette[idx % palette.length]
+          label: `${run.label} (${run.folderName})`,
+          data: labels.map((_, labelIdx) => valueExtractor(run, labelIdx)),
+          backgroundColor: palette[idx % palette.length],
         }));
 
         new Chart(canvas, {
-            type: 'bar',
-            data: { labels: labels, datasets: datasets },
-            options: {
-                responsive: true,
-                scales: {
-                    y: { beginAtZero: true, title: { display: true, text: yAxisTitle } }
-                }
-            }
+          type: "bar",
+          data: { labels: labels, datasets: datasets },
+          options: {
+            responsive: true,
+            scales: {
+              y: {
+                beginAtZero: true,
+                title: { display: true, text: yAxisTitle },
+              },
+            },
+          },
         });
-    }
+      }
 
-    //Storage (FIO)
-    const fioTests = ["fio_seq_read_q1", "fio_seq_write_q1", "fio_rand_read_qd32", "fio_rand_write_qd32"];
-    const fioLabels = ["Seq Read (Q1)", "Seq Write (Q1)", "Rand Read (QD32)", "Rand Write (QD32)"];
-    renderGroupedBarChart("storageChart", fioLabels, "Throughput (MB/s)", (run, idx) =>
-        findMetricMean(run, fioTests[idx], "bw_MBps")
-    );
+      //Storage (FIO)
+      const fioTests = [
+        "fio_seq_read_q1",
+        "fio_seq_write_q1",
+        "fio_rand_read_qd32",
+        "fio_rand_write_qd32",
+      ];
+      const fioLabels = [
+        "Seq Read (Q1)",
+        "Seq Write (Q1)",
+        "Rand Read (QD32)",
+        "Rand Write (QD32)",
+      ];
+      renderGroupedBarChart(
+        "storageChart",
+        fioLabels,
+        "Throughput (MB/s)",
+        (run, idx) => findMetricMean(run, fioTests[idx], "bw_MBps"),
+      );
 
-    //Memory (STREAM)
-    const streamOps = ["COPY", "SCALE", "ADD", "TRIAD"];
-    renderGroupedBarChart("memoryChart", streamOps, "Bandwidth (MB/s)", (run, idx) =>
-        findMaxStreamMean(run, `${streamOps[idx].toLowerCase()}_best_MBps`)
-    );
+      //Memory (STREAM)
+      const streamOps = ["COPY", "SCALE", "ADD", "TRIAD"];
+      renderGroupedBarChart(
+        "memoryChart",
+        streamOps,
+        "Bandwidth (MB/s)",
+        (run, idx) =>
+          findMaxStreamMean(run, `${streamOps[idx].toLowerCase()}_best_MBps`),
+      );
 
-    //CPU (Sysbench)
-    const cpuTests = ["cpu_t1", "cpu_t4"];
-    const cpuLabels = ["Single-thread (1 Thread)", "Multi-thread (4 Threads)"];
-    renderGroupedBarChart("cpuChart", cpuLabels, "Throughput (Events/sec)", (run, idx) =>
-        findMetricMean(run, cpuTests[idx], "events_per_sec")
-    );
+      //CPU (Sysbench)
+      const cpuTests = ["cpu_t1", "cpu_t4"];
+      const cpuLabels = [
+        "Single-thread (1 Thread)",
+        "Multi-thread (4 Threads)",
+      ];
+      renderGroupedBarChart(
+        "cpuChart",
+        cpuLabels,
+        "Throughput (Events/sec)",
+        (run, idx) => findMetricMean(run, cpuTests[idx], "events_per_sec"),
+      );
 
-    //Network (TCP & UDP)
-    renderGroupedBarChart("netTcpChart", ["TCP Bandwidth"], "Bandwidth (Mbps)", (run) =>
-        findMetricMean(run, "net_tcp", "throughput_Mbps")
-    );
-    renderGroupedBarChart("netUdpChart", ["UDP Jitter (1G)"], "Jitter (ms)", (run) =>
-        findMetricMean(run, "net_udp_1G", "jitter_ms")
-    );
-</script>
+      //Network (TCP & UDP)
+      renderGroupedBarChart(
+        "netTcpChart",
+        ["TCP Bandwidth"],
+        "Bandwidth (Mbps)",
+        (run) => findMetricMean(run, "net_tcp", "throughput_Mbps"),
+      );
+      renderGroupedBarChart(
+        "netUdpChart",
+        ["UDP Jitter (1G)"],
+        "Jitter (ms)",
+        (run) => findMetricMean(run, "net_udp_1G", "jitter_ms"),
+      );
+    </script>
 
-
-</body>
+    <script th:src="@{/js/christmas.js}"></script>
+  </body>
 </html>

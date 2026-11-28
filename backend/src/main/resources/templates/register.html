@@ -1,25 +1,60 @@
-<!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head>
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Register</title>
-</head>
-<body>
-<h2>Create an Account</h2>
+    <link rel="stylesheet" th:href="@{/css/christmas.css}" />
+  </head>
+  <body>
+    <canvas id="snow"></canvas>
+    <div class="ground"></div>
+    <div class="lights" id="lights" aria-hidden="true"></div>
 
-<p th:if="${error}" th:text="${error}" style="color: red;"></p>
+    <main class="card" id="card" data-page="register">
+      <span class="hat" aria-hidden="true">🎅</span>
+      <button type="button" class="tree" id="tree" aria-label="Christmas tree">
+        🎄
+      </button>
+      <h1>Join the Nice List</h1>
 
-<form method="post" action="/register">
-    <div>
-        <label>Username:</label>
-        <input type="text" name="username" required minlength="3">
-    </div>
-    <div>
-        <label>Password:</label>
-        <input type="password" name="password" required minlength="4">
-    </div>
-    <button type="submit">Register</button>
-</form>
+      <p class="msg error" th:if="${error}" th:text="${error}"></p>
 
-<p>Already have an account? <a href="/login">Login</a></p>
-</body>
+      <form th:action="@{/register}" method="post">
+        <div class="field">
+          <label for="username">Username</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            required
+            minlength="3"
+            autofocus
+            autocomplete="username"
+          />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            required
+            minlength="4"
+            autocomplete="new-password"
+          />
+        </div>
+        <button type="submit">Create account 🎅</button>
+      </form>
+
+      <p class="register">
+        Already have an account? <a href="/login">Login</a>
+      </p>
+      <div class="countdown" id="countdown" title="Click me"></div>
+    </main>
+
+    <div id="toast" role="status"></div>
+
+    <script th:src="@{/js/christmas.js}"></script>
+  </body>
 </html>

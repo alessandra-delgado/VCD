@@ -1,0 +1,343 @@
+:root {
+  --red: #c8102e;
+  --green: #165b33;
+  --gold: #f2c14e;
+  --cream: #fffaf0;
+}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  color: #2b2b2b;
+  background: radial-gradient(
+    ellipse at top,
+    #1b4d3e 0%,
+    #0b2b22 60%,
+    #06160f 100%
+  );
+}
+
+/* ================= Snow, ground, lights ================= */
+#snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.ground {
+  position: fixed;
+  left: -10%;
+  right: -10%;
+  bottom: -40px;
+  height: 90px;
+  background: #f4f8ff;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  box-shadow: 0 -6px 20px rgba(255, 255, 255, 0.25);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.lights {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: space-around;
+  padding: 6px 8px 0;
+}
+.lights::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 0;
+  right: 0;
+  border-top: 2px solid #1a1a1a;
+}
+.bulb {
+  position: relative;
+  top: 4px;
+  width: 12px;
+  height: 18px;
+  cursor: pointer;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: currentColor;
+  box-shadow: 0 0 12px 3px currentColor;
+  animation: twinkle 1.6s ease-in-out infinite;
+}
+.bulb.c0 {
+  color: #ff3b3b;
+}
+.bulb.c1 {
+  color: #ffd23f;
+}
+.bulb.c2 {
+  color: #3bff7a;
+}
+.bulb.c3 {
+  color: #3b9bff;
+}
+.lights.warm .bulb {
+  color: #ffd27a;
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ================= Card (login / register) ================= */
+.card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 380px;
+  margin: 5rem 1rem 4rem;
+  padding: 2rem 2rem 1.5rem;
+  background: var(--cream);
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  transition: background 0.3s;
+}
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 10px;
+  border-radius: 16px 16px 0 0;
+  background: repeating-linear-gradient(
+    45deg,
+    var(--red) 0 12px,
+    #fff 12px 24px
+  );
+}
+.hat {
+  display: none;
+  position: absolute;
+  top: -38px;
+  right: 14px;
+  font-size: 44px;
+  transform: rotate(15deg);
+}
+.card.santa .hat {
+  display: block;
+}
+.card.grinch {
+  background: #dff3cc;
+}
+.card.grinch h1 {
+  color: #5a8f29;
+}
+
+h1 {
+  margin: 0.5rem 0 1.25rem;
+  text-align: center;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.7rem;
+  color: var(--green);
+}
+.tree {
+  display: block;
+  margin: 0 auto;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 2.4rem;
+  line-height: 1;
+  user-select: none;
+}
+.tree.wiggle {
+  animation: wiggle 0.35s;
+}
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(-12deg) scale(1.1);
+  }
+  75% {
+    transform: rotate(12deg) scale(1.1);
+  }
+}
+
+/* ================= Forms ================= */
+label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.9rem;
+  color: #6b5b3e;
+}
+input {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  font-size: 1rem;
+  background: #fff;
+  border: 2px solid #e5d9c3;
+  border-radius: 8px;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(242, 193, 78, 0.5);
+}
+.field {
+  margin-bottom: 1rem;
+}
+
+button[type="submit"] {
+  width: 100%;
+  padding: 0.75rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--red);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+button[type="submit"]:hover {
+  background: var(--green);
+}
+
+.msg {
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+}
+.msg.error {
+  color: #c0392b;
+}
+.msg.ok {
+  color: #1e8449;
+}
+#greeting {
+  display: none;
+  margin: 0 0 1rem;
+  font-weight: 600;
+  color: var(--red);
+}
+.card.santa #greeting {
+  display: block;
+}
+
+.register {
+  margin: 1.25rem 0 0;
+  text-align: center;
+  font-size: 0.9rem;
+}
+.register a {
+  color: var(--red);
+  font-weight: 600;
+}
+
+.countdown {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  text-align: center;
+  border-top: 1px dashed #d8c9a8;
+  font-size: 0.85rem;
+  color: #6b5b3e;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* ================= Toast + sleigh ================= */
+#toast {
+  position: fixed;
+  bottom: 70px;
+  left: 50%;
+  z-index: 10;
+  transform: translate(-50%, 20px);
+  opacity: 0;
+  pointer-events: none;
+  padding: 0.6rem 1.1rem;
+  max-width: 90vw;
+  text-align: center;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.8);
+  border-radius: 999px;
+  transition:
+    opacity 0.3s,
+    transform 0.3s;
+}
+#toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.sleigh {
+  position: fixed;
+  top: 14%;
+  left: 0;
+  z-index: 5;
+  font-size: 3rem;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: fly 5s linear forwards;
+}
+@keyframes fly {
+  from {
+    transform: translateX(-300px);
+  }
+  to {
+    transform: translateX(100vw);
+  }
+}
+
+/* ================= Little trees on the ground ================= */
+.ground::before,
+.ground::after {
+  content: "🎄";
+  position: absolute;
+  top: -34px;
+  font-size: 2.6rem;
+  line-height: 1;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.3));
+}
+.ground::before {
+  left: 12%;
+}
+.ground::after {
+  right: 12%;
+  content: "🎄🎁";
+}
+
+@media (max-width: 800px) {
+  .ground::before,
+  .ground::after {
+    font-size: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bulb,
+  .tree.wiggle {
+    animation: none;
+  }
+}

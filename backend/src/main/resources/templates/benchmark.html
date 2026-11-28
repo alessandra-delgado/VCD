@@ -1,101 +1,194 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Benchmark</title>
-</head>
-<body>
-<nav>
-    <a href="/stressing">Stressing</a>
-    <a href="/benchmark">Benchmark</a>
-    <a href="/compare">Compare</a>
-    <a href="/logout"> Exit</a>
-</nav>
+    <link rel="stylesheet" th:href="@{/css/app.css}" />
+  </head>
+  <body class="app">
+    <th:block th:replace="~{fragments :: decor}"></th:block>
 
-<h1>Benchmark results</h1>
-<form method="get" action="/benchmark">
-    <label for="mode">Mode:</label>
+    <div class="shell">
+      <aside th:replace="~{fragments :: sidebar('benchmark')}"></aside>
 
-    <select id="mode" name="mode" onchange="this.form.submit()">
-        <option value="ALL" th:selected="${mode == 'ALL'}">All</option>
-        <option value="Local" th:selected="${mode == 'Local'}">Local</option>
-        <option value="Remote" th:selected="${mode == 'Remote'}">Remote</option>
-    </select>
+      <main class="content" id="card" data-page="benchmark">
+        <!-- Filters -->
+        <section class="panel">
+          <div class="panel-head"><h2>Benchmark results</h2></div>
 
-    <span th:if="${!#lists.isEmpty(runs)}">
-        <label for="run">Run:</label>
-        <select id="run" name="run" onchange="this.form.submit()">
-            <option th:each="r : ${runs}"
-                    th:value="${r.folderName}"
-                    th:text="${r.label + ' [' + r.mode + '] - ' + r.dateUtc}"
-                    th:selected="${activeRun != null and activeRun.folderName == r.folderName}"></option>
-        </select>
-    </span>
+          <form class="filters" method="get" action="/benchmark">
+            <div class="field">
+              <label for="mode">Mode</label>
+              <select id="mode" name="mode" onchange="this.form.submit()">
+                <option value="ALL" th:selected="${mode == 'ALL'}">All</option>
+                <option value="Local" th:selected="${mode == 'Local'}">
+                  Local
+                </option>
+                <option value="Remote" th:selected="${mode == 'Remote'}">
+                  Remote
+                </option>
+              </select>
+            </div>
 
-    <label for="category">Category:</label>
-    <select id="category" name="category" onchange="this.form.submit()">
-        <option value="ALL" th:selected="${category == 'ALL'}">All</option>
-        <option value="CPU" th:selected="${category == 'CPU'}">CPU</option>
-        <option value="Memory" th:selected="${category == 'Memory'}">Memory</option>
-        <option value="Storage" th:selected="${category == 'Storage'}">Storage</option>
-        <option value="Network" th:selected="${category == 'Network'}">Network</option>
-    </select>
+            <div class="field" th:if="${!#lists.isEmpty(runs)}">
+              <label for="run">Run</label>
+              <select id="run" name="run" onchange="this.form.submit()">
+                <option
+                  th:each="r : ${runs}"
+                  th:value="${r.folderName}"
+                  th:text="${r.label + ' [' + r.mode + '] - ' + r.dateUtc}"
+                  th:selected="${activeRun != null and activeRun.folderName == r.folderName}"
+                ></option>
+              </select>
+            </div>
 
-    <button type="submit">Filter</button>
-</form>
+            <div class="field">
+              <label for="category">Category</label>
+              <select
+                id="category"
+                name="category"
+                onchange="this.form.submit()"
+              >
+                <option value="ALL" th:selected="${category == 'ALL'}">
+                  All
+                </option>
+                <option value="CPU" th:selected="${category == 'CPU'}">
+                  CPU
+                </option>
+                <option value="Memory" th:selected="${category == 'Memory'}">
+                  Memory
+                </option>
+                <option value="Storage" th:selected="${category == 'Storage'}">
+                  Storage
+                </option>
+                <option value="Network" th:selected="${category == 'Network'}">
+                  Network
+                </option>
+              </select>
+            </div>
 
-<p th:if="${activeRun == null}">No benchmark results found in <code>results/</code>.</p>
+            <button type="submit" class="btn">Filter 🎁</button>
+          </form>
+        </section>
 
+        <p class="panel empty" th:if="${activeRun == null}">
+          No benchmark results found in <code>results/</code> 🎄
+        </p>
 
-<!-- Display result -->
-<div th:if="${activeRun != null}">
-    <h2 th:text="${activeRun.label}">Docker</h2>
-    <ul>
-        <li>
-            Mode: <span th:text="${activeRun.mode}">Local</span>
-            <span th:if="${activeRun.mode == 'Remote'}" th:text="'(' + ${activeRun.serverIp} + ')'"></span>
-        </li>
-        <li>Date (UTC): <span th:text="${activeRun.dateUtc}"></span></li>
-        <li>Virtualization: <span th:text="${activeRun.virt}"></span></li>
-        <li th:if="${!#strings.isEmpty(activeRun.osName)}">OS: <span th:text="${activeRun.osName}"></span></li>
-        <li th:if="${!#strings.isEmpty(activeRun.cpuModel)}">CPU: <span th:text="${activeRun.cpuModel}"></span></li>
-        <li th:if="${!#strings.isEmpty(activeRun.notes)}">Notes: <span th:text="${activeRun.notes}"></span></li>
-    </ul>
-    <table>
-        <thead>
-        <tr>
-            <th>Category</th>
-            <th>Test</th>
-            <th>Metric</th>
-            <th>Runs (n)</th>
-            <th>Mean</th>
-            <th>Stdev</th>
-            <th>CV %</th>
-            <th>Min</th>
-            <th>Max</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr th:each="m : ${activeRun.metrics}"
-            th:if="${category == 'ALL' or m.category == category}">
-            <td th:text="${m.category}">CPU</td>
-            <td th:text="${m.test}">cpu_t4</td>
-            <td th:text="${m.metric}">events_per_sec</td>
-            <td th:text="${m.n}">5</td>
-            <td th:text="${#numbers.formatDecimal(m.mean, 1, 3)}">0.000</td>
-            <td th:text="${#numbers.formatDecimal(m.stdev, 1, 3)}">0.000</td>
-            <td th:text="${#numbers.formatDecimal(m.cvPct, 1, 2)} + '%'">0.00%</td>
-            <td th:text="${#numbers.formatDecimal(m.min, 1, 3)}">0.000</td>
-            <td th:text="${#numbers.formatDecimal(m.max, 1, 3)}">0.000</td>
-        </tr>
-        </tbody>
-    </table>
-    <div>
-        <a th:if="${prev != null}"
-           th:href="@{/benchmark(run=${prev}, mode=${mode}, category=${category})}"><--</a>
-        <a th:if="${next != null}" th:href="@{/benchmark(run=${next}, mode=${mode}, category=${category})}">--></a>
+        <!-- Run details -->
+        <section class="panel" th:if="${activeRun != null}">
+          <div class="panel-head">
+            <h2 th:text="${activeRun.label}">Docker</h2>
+          </div>
+          <dl class="kv">
+            <dt>Mode</dt>
+            <dd>
+              <span th:text="${activeRun.mode}">Local</span>
+              <span
+                th:if="${activeRun.mode == 'Remote'}"
+                th:text="'(' + ${activeRun.serverIp} + ')'"
+              ></span>
+            </dd>
+            <dt>Date (UTC)</dt>
+            <dd th:text="${activeRun.dateUtc}"></dd>
+            <dt>Virtualization</dt>
+            <dd th:text="${activeRun.virt}"></dd>
+            <th:block th:if="${!#strings.isEmpty(activeRun.osName)}">
+              <dt>OS</dt>
+              <dd th:text="${activeRun.osName}"></dd>
+            </th:block>
+            <th:block th:if="${!#strings.isEmpty(activeRun.cpuModel)}">
+              <dt>CPU</dt>
+              <dd th:text="${activeRun.cpuModel}"></dd>
+            </th:block>
+            <th:block th:if="${!#strings.isEmpty(activeRun.notes)}">
+              <dt>Notes</dt>
+              <dd th:text="${activeRun.notes}"></dd>
+            </th:block>
+          </dl>
+        </section>
+
+        <!-- Metrics table -->
+        <section class="panel" th:if="${activeRun != null}">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Test</th>
+                  <th>Metric</th>
+                  <th class="num">Runs (n)</th>
+                  <th class="num">Mean</th>
+                  <th class="num">Stdev</th>
+                  <th class="num">CV %</th>
+                  <th class="num">Min</th>
+                  <th class="num">Max</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr
+                  th:each="m : ${activeRun.metrics}"
+                  th:if="${category == 'ALL' or m.category == category}"
+                >
+                  <td th:text="${m.category}">CPU</td>
+                  <td th:text="${m.test}">cpu_t4</td>
+                  <td th:text="${m.metric}">events_per_sec</td>
+                  <td class="num" th:text="${m.n}">5</td>
+                  <td
+                    class="num"
+                    th:text="${#numbers.formatDecimal(m.mean, 1, 3)}"
+                  >
+                    0.000
+                  </td>
+                  <td
+                    class="num"
+                    th:text="${#numbers.formatDecimal(m.stdev, 1, 3)}"
+                  >
+                    0.000
+                  </td>
+                  <td
+                    class="num"
+                    th:text="${#numbers.formatDecimal(m.cvPct, 1, 2)} + '%'"
+                  >
+                    0.00%
+                  </td>
+                  <td
+                    class="num"
+                    th:text="${#numbers.formatDecimal(m.min, 1, 3)}"
+                  >
+                    0.000
+                  </td>
+                  <td
+                    class="num"
+                    th:text="${#numbers.formatDecimal(m.max, 1, 3)}"
+                  >
+                    0.000
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="pager">
+            <a
+              th:if="${prev != null}"
+              class="btn small ghost"
+              th:href="@{/benchmark(run=${prev}, mode=${mode}, category=${category})}"
+              >◀</a
+            >
+            <a
+              th:if="${next != null}"
+              class="btn small ghost"
+              th:href="@{/benchmark(run=${next}, mode=${mode}, category=${category})}"
+              >▶</a
+            >
+          </div>
+        </section>
+      </main>
     </div>
-</div>
 
-</body>
+    <div id="toast" role="status"></div>
+    <script th:src="@{/js/christmas.js}"></script>
+  </body>
 </html>

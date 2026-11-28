@@ -1,26 +1,64 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Authentification</title>
-</head>
-<body>
-  <h1>Authentification</h1>
-  <p th:if="${error}" th:text="${error}" style="color: red;"></p>
-  <form action="/login" method="post">
-    <div>
-      <label> User Name </label>
-      <input type="text" name="username" required>
-    </div>
-    <br>
-    <div>
-      <label>Password</label>
-      <input type="password" name="password" required>
-    </div>
-    <br>
-    <button type="submit">Login</button>
-  </form>
-  <p th:if="${param.registered}" style="color: green;">Account created! You can log in.</p>
-  <p>Don't have an account? <a href="/register">Register here</a></p>
-</body>
+    <link rel="stylesheet" th:href="@{/css/christmas.css}" />
+  </head>
+  <body>
+    <canvas id="snow"></canvas>
+    <div class="ground"></div>
+    <div class="lights" id="lights" aria-hidden="true"></div>
+
+    <main class="card" id="card" data-page="login">
+      <span class="hat" aria-hidden="true">🎅</span>
+      <button type="button" class="tree" id="tree" aria-label="Christmas tree">
+        🎄
+      </button>
+      <h1>Authentification</h1>
+
+      <p class="msg error" th:if="${error}" th:text="${error}"></p>
+      <p class="msg ok" th:if="${param.registered}">
+        Account created! You can log in.
+      </p>
+      <p id="greeting">
+        Ho ho ho! Welcome back, Santa 🎅 You're on the nice list.
+      </p>
+
+      <form th:action="@{/login}" method="post">
+        <div class="field">
+          <label for="username">User Name</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            required
+            autofocus
+            autocomplete="username"
+          />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            required
+            autocomplete="current-password"
+          />
+        </div>
+        <button type="submit">Login 🎁</button>
+      </form>
+
+      <p class="register">
+        Don't have an account? <a href="/register">Register here</a>
+      </p>
+      <div class="countdown" id="countdown" title="Click me"></div>
+    </main>
+
+    <div id="toast" role="status"></div>
+
+    <script th:src="@{/js/christmas.js}"></script>
+  </body>
 </html>

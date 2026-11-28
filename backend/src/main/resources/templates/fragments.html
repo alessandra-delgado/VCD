@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <body>
+    <th:block th:fragment="decor">
+      <div class="ground"></div>
+    </th:block>
+
+    <aside class="sidebar" th:fragment="sidebar(active)">
+      <div class="logo">🎄</div>
+      <a
+        class="side-link"
+        th:classappend="${active == 'stressing'} ? 'active'"
+        th:href="@{/stressing}"
+        >Stressing</a
+      >
+      <a
+        class="side-link"
+        th:classappend="${active == 'benchmark'} ? 'active'"
+        th:href="@{/benchmark}"
+        >Benchmark</a
+      >
+      <a
+        class="side-link"
+        th:classappend="${active == 'compare'} ? 'active'"
+        th:href="@{/compare}"
+        >Compare</a
+      >
+      <div class="side-bottom">
+        <a class="side-link exit" th:href="@{/logout}">Let me out!!!</a>
+      </div>
+    </aside>
+  </body>
+</html>
