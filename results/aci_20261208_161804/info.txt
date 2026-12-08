@@ -1,0 +1,57 @@
+label=aci server=100.75.200.13 runs=5 dur=30 tests=net
+notes=
+date_utc=2026-12-08 16:18:04
+--- system
+Linux MatildeSeq 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+virt=wsl
+os=Ubuntu 24.04.4 LTS
+governor=n/a
+epp=n/a
+no_turbo=n/a
+--- cpu/mem
+CPU(s):                               20
+Model name:                           13th Gen Intel(R) Core(TM) i7-13650HX
+Thread(s) per core:                   2
+Core(s) per socket:                   10
+Virtualization:                       VT-x
+Hypervisor vendor:                    Microsoft
+Virtualization type:                  full
+cpu_flags_virt=hypervisor vmx 
+               total        used        free      shared  buff/cache   available
+Mem:           15853        3233       11305           7        1564       12619
+--- disk (testdir=./bench_data fs=ext4 direct_io=1)
+/dev/sdd       1007G   43G  914G   5% /
+NAME    SIZE ROTA MODEL
+ram0      4M    0 
+ram1      4M    0 
+ram2      4M    0 
+ram3      4M    0 
+ram4      4M    0 
+ram5      4M    0 
+ram6      4M    0 
+ram7      4M    0 
+ram8      4M    0 
+ram9      4M    0 
+ram10     4M    0 
+ram11     4M    0 
+ram12     4M    0 
+ram13     4M    0 
+ram14     4M    0 
+ram15     4M    0 
+sda   388.6M    1 Virtual Disk
+sdb     186M    1 Virtual Disk
+sdc       4G    1 Virtual Disk
+sdd       1T    1 Virtual Disk
+sde       1T    1 Virtual Disk
+sdf     150M    1 Virtual Disk
+--- network (nic=tailscale0)
+driver: tun
+version: 1.6
+firmware-version: 
+expansion-rom-version: 
+	Speed: Unknown!
+	Duplex: Full
+mtu=1280
+--- tool versions
+iperf3: iperf 3.16 (cJSON 1.7.15)
+power_profile=n/a (expected performance)
