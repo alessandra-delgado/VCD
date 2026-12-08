@@ -18,6 +18,11 @@ public class AuthController {
         this.userRepository = userRepository;
     }
 
+    @GetMapping("/")
+    public String home() {
+        return "redirect:/login";
+    }
+
     @GetMapping("/login")
     public String displayLogin() {
         return "login";

@@ -1,5 +1,6 @@
 package org.example.vcd;
 
+import jakarta.annotation.PreDestroy;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -10,11 +11,17 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 
 @Controller
 public class StressingController {
 
+    private static final int MAX_THREADS = 16;
+    private static final int MAX_SECONDS = 7200; // Up to 2 hours
+
     private static volatile double sink;
+
+    private final ExecutorService stressPool = Executors.newFixedThreadPool(MAX_THREADS);
 
     @GetMapping("/stressing")
     public String display_stressing(HttpSession session, Model model) {
@@ -32,11 +39,13 @@ public class StressingController {
     public String stressCpu(@RequestParam(defaultValue = "5") int seconds,
                             @RequestParam(defaultValue = "4") int threads,
                             RedirectAttributes redirectAttributes) {
-        long endTime = System.currentTimeMillis() + (seconds * 1000L);
-        ExecutorService pool = Executors.newFixedThreadPool(threads);
+        int safeThreads = Math.max(1, Math.min(threads, MAX_THREADS));
+        int safeSeconds = Math.max(1, Math.min(seconds, MAX_SECONDS));
 
-        for (int i = 0; i < threads; i++) {
-            pool.submit(() -> {
+        long endTime = System.currentTimeMillis() + (safeSeconds * 1000L);
+
+        for (int i = 0; i < safeThreads; i++) {
+            stressPool.submit(() -> {
                 double x = 0;
                 while (System.currentTimeMillis() < endTime) {
                     x += Math.sqrt(Math.random());
@@ -44,9 +53,19 @@ public class StressingController {
                 sink = x;
             });
         }
-        pool.shutdown();
+
         redirectAttributes.addFlashAttribute("stressMsg",
-                "CPU stress started (" + threads + " threads for " + seconds + "s)");
+                "CPU stress started (" + safeThreads + " threads for " + safeSeconds + "s)");
         return "redirect:/stressing";
+    }
+
+    @PreDestroy
+    public void cleanup() {
+        stressPool.shutdownNow();
+        try {
+            stressPool.awaitTermination(5, TimeUnit.SECONDS);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
     }
 }

@@ -15,6 +15,7 @@ services:
       start_period: 30s
 
   app:
+    mem_limit: 2g
     build: ./backend
     depends_on:
       db: { condition: service_healthy }
@@ -29,16 +30,16 @@ services:
     build: ./bench
     profiles: ["bench"]          # not started by "up"
     network_mode: host
-    cpuset: "0-3"
-    mem_limit: 8g
-    memswap_limit: 8g
     volumes:
       - ./results:/bench/results
       - /var/bench_data:/bench/bench_data
+    cpuset: "${BENCH_CPUSET:-0-3}"
+    mem_limit: ${BENCH_MEM:-8g}
+    memswap_limit: ${BENCH_MEM:-8g}
     environment:
       TESTDIR: /bench/bench_data
-      NOTES: "docker native, 4 cpus pinned, 8g"
-    command: ["docker", "${IPERF_SERVER}"]
+      NOTES: "${NOTES:-docker, 4 cpus pinned, 8g}"
+    command: ["${LABEL:-docker}", "${IPERF_SERVER:?set IPERF_SERVER}"]
 
 volumes:
   mysql_data:
