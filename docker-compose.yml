@@ -22,16 +22,17 @@ services:
       SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/authdb?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
       SPRING_DATASOURCE_USERNAME: appuser
       SPRING_DATASOURCE_PASSWORD: apppassword
-    ports: [ "8080:8080" ]
-    volumes: [./results:/app/results]
-  frontend:
-    build: ./frontend
-    depends_on: [app]
-    ports: ["80:80"]
+      HOST_PROJECT_DIR: ${PWD}
+    ports: ["8080:8080"]
+    volumes:
+      - ./results:/app/results
+      - ./docker-compose.yml:/app/docker-compose.yml:ro
+      - /var/run/docker.sock:/var/run/docker.sock
 
   bench:
     build: ./bench
-    profiles: ["bench"]          # not started by "up"
+    profiles: ["bench"]
+    entrypoint: ["./bench.sh"]
     network_mode: host
     cpuset: "0-3"
     mem_limit: 8g
@@ -42,7 +43,7 @@ services:
     environment:
       TESTDIR: /bench/bench_data
       NOTES: "docker native, 4 cpus pinned, 8g"
-    command: ["docker", "${IPERF_SERVER}"]
+    command: ["docker", "${IPERF_SERVER:-}"]
 
 volumes:
   mysql_data:

@@ -1,10 +1,20 @@
+backend/src/main/resources/templates/stressing.html
 <!doctype html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Stressing</title>
+    <title>Stressing &amp; Benchmark Runner</title>
     <link rel="stylesheet" th:href="@{/css/app.css}" />
+    <style>
+      .runner-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+      .checks { display: flex; flex-wrap: wrap; gap: 1rem; margin: 0.75rem 0 1.25rem; }
+      .checks label { display: flex; align-items: center; gap: 0.4rem; font-weight: 600; cursor: pointer; }
+      .status-bar { display: flex; flex-wrap: wrap; gap: 1.5rem; padding: 0.85rem 1rem; background: rgba(0,0,0,0.04); border-radius: 8px; margin-top: 1rem; font-weight: 600; }
+      .timings-list { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.75rem; }
+      .timing-badge { padding: 0.35rem 0.75rem; border-radius: 999px; background: #1e3a2f; color: #fff; font-size: 0.85rem; }
+      .console-box { background: #141816; color: #d8f3dc; font-family: monospace; font-size: 0.82rem; padding: 1rem; border-radius: 8px; height: 320px; overflow-y: auto; white-space: pre-wrap; margin-top: 1rem; line-height: 1.4; }
+    </style>
   </head>
   <body class="app">
     <th:block th:replace="~{fragments :: decor}"></th:block>
@@ -14,40 +24,130 @@
 
       <main class="content" id="card" data-page="stressing">
         <section class="panel">
-          <div class="panel-head"><h2>Stressing</h2></div>
+          <div class="panel-head"><h2>Stressing &amp; Benchmark Runner</h2></div>
 
-          <form class="compare-form" method="post" action="/stressing">
-            <div class="field">
-              <label for="seconds">Duration (s)</label>
-              <input
-                type="number"
-                id="seconds"
-                name="seconds"
-                value="10"
-                min="1"
-                max="60"
-              />
+          <form id="benchForm">
+            <div class="runner-grid">
+              <div class="field">
+                <label for="label">Target Label</label>
+                <input type="text" id="label" name="label" value="docker" required />
+              </div>
+              <div class="field">
+                <label for="runs">Runs (n)</label>
+                <input type="number" id="runs" name="runs" value="1" min="1" max="10" />
+              </div>
+              <div class="field">
+                <label for="dur">Test Duration (s)</label>
+                <input type="number" id="dur" name="dur" value="10" min="5" max="120" />
+              </div>
+              <div class="field">
+                <label for="serverIp">iPerf Server IP (optional)</label>
+                <input type="text" id="serverIp" name="serverIp" placeholder="e.g. 100.75.200.13" />
+              </div>
             </div>
-            <div class="field">
-              <label for="threads">Threads</label>
-              <input
-                type="number"
-                id="threads"
-                name="threads"
-                value="4"
-                min="1"
-                max="16"
-              />
+
+            <div class="checks">
+              <label><input type="checkbox" name="testItem" value="cpu" checked /> CPU (sysbench)</label>
+              <label><input type="checkbox" name="testItem" value="mem" checked /> Memory (sysbench)</label>
+              <label><input type="checkbox" name="testItem" value="disk" checked /> Disk (fio)</label>
+              <label><input type="checkbox" name="testItem" value="net" /> Network (iperf3/ping)</label>
+              <label><input type="checkbox" id="quick" name="quick" checked /> Quick Smoke Mode (QUICK=1)</label>
             </div>
-            <button type="submit" class="btn">Stress CPU 🔥</button>
+
+            <button type="submit" id="startBtn" class="btn">Run Benchmark Suite 🔥</button>
+            <a href="/benchmark" id="viewResultsBtn" class="btn" style="display:none; margin-left:0.5rem;">View Results →</a>
           </form>
 
-          <p class="msg ok" th:if="${stressMsg}" th:text="${stressMsg}"></p>
+          <div class="status-bar">
+            <span>Status: <strong id="statusText">Idle</strong></span>
+            <span>Elapsed Time: <strong id="elapsedText">0.0 s</strong></span>
+            <span>Current Stage: <strong id="stepText">-</strong></span>
+          </div>
+
+          <div class="timings-list" id="timingsList"></div>
+          <div class="console-box" id="consoleBox">Ready to run benchmarks. Select tests and click "Run Benchmark Suite".</div>
         </section>
       </main>
     </div>
 
     <div id="toast" role="status"></div>
     <script th:src="@{/js/christmas.js}"></script>
+    <script>
+      const form = document.getElementById('benchForm');
+      const startBtn = document.getElementById('startBtn');
+      const viewResultsBtn = document.getElementById('viewResultsBtn');
+      const statusText = document.getElementById('statusText');
+      const elapsedText = document.getElementById('elapsedText');
+      const stepText = document.getElementById('stepText');
+      const timingsList = document.getElementById('timingsList');
+      const consoleBox = document.getElementById('consoleBox');
+      let pollTimer = null;
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const selected = Array.from(document.querySelectorAll('input[name="testItem"]:checked')).map(cb => cb.value);
+        if (selected.length === 0) {
+          alert('Select at least one test category.');
+          return;
+        }
+        const params = new URLSearchParams();
+        params.append('label', document.getElementById('label').value);
+        params.append('runs', document.getElementById('runs').value);
+        params.append('dur', document.getElementById('dur').value);
+        params.append('serverIp', document.getElementById('serverIp').value);
+        params.append('quick', document.getElementById('quick').checked);
+        params.append('tests', selected.join(' '));
+
+        startBtn.disabled = true;
+        viewResultsBtn.style.display = 'none';
+        const res = await fetch('/stressing/start', { method: 'POST', body: params });
+        if (!res.ok) {
+          const err = await res.json();
+          alert(err.error || 'Failed to start benchmark');
+          startBtn.disabled = false;
+          return;
+        }
+        startPolling();
+      });
+
+      function startPolling() {
+        if (pollTimer) clearInterval(pollTimer);
+        pollTimer = setInterval(fetchStatus, 1000);
+        fetchStatus();
+      }
+
+      async function fetchStatus() {
+        const res = await fetch('/stressing/status');
+        if (!res.ok) return;
+        const data = await res.json();
+
+        statusText.textContent = data.running ? 'Running...' : (data.exitCode === 0 && data.elapsedSeconds > 0 ? 'Finished ✓' : data.currentStep);
+        elapsedText.textContent = data.elapsedSeconds.toFixed(1) + ' s';
+        stepText.textContent = data.currentStep;
+
+        timingsList.innerHTML = (data.steps || [])
+          .map(s => `<span class="timing-badge">${s.name}: ${s.seconds.toFixed(1)}s</span>`)
+          .join('');
+
+        if (data.logs && data.logs.length > 0) {
+          const atBottom = consoleBox.scrollHeight - consoleBox.scrollTop <= consoleBox.clientHeight + 40;
+          consoleBox.textContent = data.logs.join('\n');
+          if (atBottom) consoleBox.scrollTop = consoleBox.scrollHeight;
+        }
+
+        if (!data.running) {
+          startBtn.disabled = false;
+          if (data.elapsedSeconds > 0 && data.exitCode === 0) {
+            viewResultsBtn.style.display = 'inline-block';
+          }
+          if (pollTimer) {
+            clearInterval(pollTimer);
+            pollTimer = null;
+          }
+        }
+      }
+
+      fetchStatus();
+    </script>
   </body>
 </html>
