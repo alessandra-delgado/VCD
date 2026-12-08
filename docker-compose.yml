@@ -37,6 +37,9 @@ services:
     mem_limit: ${BENCH_MEM:-8g}
     memswap_limit: ${BENCH_MEM:-8g}
     environment:
+      environment:
+      BENCH_MODE: "${BENCH_MODE:-azure}"
+      TS_AUTHKEY: "${TS_AUTHKEY:-}"
       TESTDIR: /bench/bench_data
       NOTES: "${NOTES:-docker, 4 cpus pinned, 8g}"
     command: ["${LABEL:-docker}", "${IPERF_SERVER:?set IPERF_SERVER}"]

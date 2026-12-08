@@ -1,0 +1,43 @@
+label=docker-native server=192.168.137.1 runs=5 dur=60 tests=cpu mem disk net unixbench
+notes=docker native, i9-12900KF, cpus 0-3 pinned, 8g
+date_utc=2026-12-08 18:24:29
+--- system
+Linux echo 7.0.0-44-generic #44~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 20:33:11 UTC 2 x86_64 x86_64 x86_64 GNU/Linux
+virt=unknown
+os=Ubuntu 24.04.5 LTS
+governor=powersave
+epp=performance
+no_turbo=0
+--- cpu/mem
+CPU(s):                                  24
+Model name:                              12th Gen Intel(R) Core(TM) i9-12900KF
+Thread(s) per core:                      2
+Core(s) per socket:                      16
+CPU(s) scaling MHz:                      34%
+CPU max MHz:                             5200.0000
+CPU min MHz:                             800.0000
+Virtualization:                          VT-x
+cpu_flags_virt=vmx 
+               total        used        free      shared  buff/cache   available
+Mem:           31840        6206       16273         260        8981       25634
+--- disk (testdir=/bench/bench_data fs=ext4 direct_io=1)
+/dev/nvme0n1p5  447G  338G   87G  80% /bench/bench_data
+NAME      SIZE ROTA MODEL
+nvme0n1 953.9G    0 SSDPR-PX500-01T-80-G3
+--- network (nic=eno1)
+driver: r8169
+version: 7.0.0-44-generic
+firmware-version: rtl8125b-2_0.0.2 07/13/20
+expansion-rom-version: 
+	Speed: 1000Mb/s
+	Duplex: Full
+mtu=1500
+--- tool versions
+sysbench: sysbench 1.0.20
+fio: fio-3.36
+iperf3: iperf 3.16 (cJSON 1.7.15)
+iozone: Version $Revision: 3.506 $
+power_profile=n/a (expected performance)
+sysbench_mem_scope=local block=256M
+stream_elems=40000000 (each array 305 MiB)
+fio_engine=libaio (big-block depth=8, random depth=32)
