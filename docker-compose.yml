@@ -24,10 +24,6 @@ services:
       SPRING_DATASOURCE_PASSWORD: apppassword
     ports: [ "8080:8080" ]
     volumes: [./results:/app/results]
-  frontend:
-    build: ./frontend
-    depends_on: [app]
-    ports: ["80:80"]
 
   bench:
     build: ./bench
