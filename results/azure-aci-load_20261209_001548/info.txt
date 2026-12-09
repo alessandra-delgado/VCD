@@ -1,0 +1,73 @@
+label=aci-load server=10.20.0.216 runs=5 dur=60 tests=cpu mem disk net unixbench
+notes=Azure Container Instances, spaincentral, bench 4 vCPU 8 GB, app 0.5 vCPU 2 GB, db 0.3 vCPU 2 GB, load 0.2 vCPU 0.5 GB; app+db running, load.sh active
+date_utc=2026-12-09 00:15:48
+--- system
+Linux SandboxHost-639323719355938562 6.1.158.2-microsoft-standard #1 SMP Tue Nov 25 00:36:57 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+virt=unknown
+os=Ubuntu 24.04.5 LTS
+governor=n/a
+epp=n/a
+no_turbo=n/a
+--- cpu/mem
+CPU(s):                                  5
+Model name:                              Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+Thread(s) per core:                      2
+Core(s) per socket:                      3
+Hypervisor vendor:                       Microsoft
+Virtualization type:                     full
+cpu_flags_virt=hypervisor 
+               total        used        free      shared  buff/cache   available
+Mem:           12486         995       11368           0         361       11491
+--- disk (testdir=/data fs=ext4 direct_io=1)
+/dev/sdc         50G  202M   47G   1% /data
+NAME   SIZE ROTA MODEL
+sda   77.4M    1 Virtual Disk    
+sdb    784K    1 Virtual Disk    
+sdc     50G    1 Virtual Disk    
+sdd   52.1M    1 Virtual Disk    
+sde     84K    1 Virtual Disk    
+sdf     60K    1 Virtual Disk    
+sdg    2.7M    1 Virtual Disk    
+sdh     64K    1 Virtual Disk    
+sdi    112K    1 Virtual Disk    
+sdj    2.7M    1 Virtual Disk    
+sdk     64K    1 Virtual Disk    
+sdl    112K    1 Virtual Disk    
+sdm      3M    1 Virtual Disk    
+sdn  158.7M    1 Virtual Disk    
+sdo     60K    1 Virtual Disk    
+sdp    4.4M    1 Virtual Disk    
+sdq    2.1M    1 Virtual Disk    
+sdr    6.1M    1 Virtual Disk    
+sds     56M    1 Virtual Disk    
+sdt   21.8M    1 Virtual Disk    
+sdu     64K    1 Virtual Disk    
+sdv  469.6M    1 Virtual Disk    
+sdw    113M    1 Virtual Disk    
+sdx   84.5M    1 Virtual Disk    
+sdy  323.7M    1 Virtual Disk    
+sdz     68K    1 Virtual Disk    
+sdaa 192.4M    1 Virtual Disk    
+sdab    68K    1 Virtual Disk    
+sdac    72K    1 Virtual Disk    
+sdad    14M    1 Virtual Disk    
+sdae   2.3M    1 Virtual Disk    
+sdaf    96K    1 Virtual Disk    
+sdag 120.1M    1 Virtual Disk    
+--- network (nic=eth0)
+driver: hv_netvsc
+version: 6.1.158.2-microsoft-standard
+firmware-version: N/A
+expansion-rom-version: 
+	Speed: 100000Mb/s
+	Duplex: Full
+mtu=1450
+--- tool versions
+sysbench: sysbench 1.0.20
+fio: fio-3.36
+iperf3: iperf 3.16 (cJSON 1.7.15)
+iozone: Version $Revision: 3.506 $
+power_profile=n/a (expected performance)
+sysbench_mem_scope=local block=256M
+stream_elems=40000000 (each array 305 MiB)
+fio_engine=libaio (big-block depth=8, random depth=32)
