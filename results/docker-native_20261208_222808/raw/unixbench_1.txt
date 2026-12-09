@@ -1,0 +1,208 @@
+make all
+make[1]: Entering directory '/opt/byte-unixbench/UnixBench'
+make distr
+make[2]: Entering directory '/opt/byte-unixbench/UnixBench'
+Checking distribution of files
+./pgms  exists
+./src  exists
+./testdir  exists
+./tmp  exists
+./results  exists
+make[2]: Leaving directory '/opt/byte-unixbench/UnixBench'
+make programs
+make[2]: Entering directory '/opt/byte-unixbench/UnixBench'
+make[2]: Nothing to be done for 'programs'.
+make[2]: Leaving directory '/opt/byte-unixbench/UnixBench'
+make[1]: Leaving directory '/opt/byte-unixbench/UnixBench'
+
+   #    #  #    #  #  #    #          #####   ######  #    #   ####   #    #
+   #    #  ##   #  #   #  #           #    #  #       ##   #  #    #  #    #
+   #    #  # #  #  #    ##            #####   #####   # #  #  #       ######
+   #    #  #  # #  #    ##            #    #  #       #  # #  #       #    #
+   #    #  #   ##  #   #  #           #    #  #       #   ##  #    #  #    #
+    ####   #    #  #  #    #          #####   ######  #    #   ####   #    #
+
+   Version 6.0.1                      Based on the Byte Magazine Unix Benchmark
+
+   Multi-CPU version                  Version 5 revisions by Ian Smith,
+                                      Sunnyvale, CA, USA
+   May 19, 2026                       johantheghost at yahoo period com
+
+------------------------------------------------------------------------------
+   Use directories for:
+      * File I/O tests (named fs***) = /opt/byte-unixbench/UnixBench/tmp
+      * Results                      = /opt/byte-unixbench/UnixBench/results
+------------------------------------------------------------------------------
+
+
+1 x Dhrystone 2 using register variables  1 2 3
+
+1 x Double-Precision Whetstone  1 2 3
+
+1 x Execl Throughput  1
+
+1 x File Copy 1024 bufsize 2000 maxblocks  1
+
+1 x File Copy 256 bufsize 500 maxblocks  1
+
+1 x File Copy 4096 bufsize 8000 maxblocks  1
+
+1 x Pipe Throughput  1 2 3
+
+1 x Pipe-based Context Switching  1 2 3
+
+1 x Process Creation  1
+
+1 x System Call Overhead  1 2 3
+
+1 x Shell Scripts (1 concurrent)  1
+
+1 x Shell Scripts (8 concurrent)  1
+
+4 x Dhrystone 2 using register variables  1 2 3
+
+4 x Double-Precision Whetstone  1 2 3
+
+4 x Execl Throughput  1
+
+4 x File Copy 1024 bufsize 2000 maxblocks  1
+
+4 x File Copy 256 bufsize 500 maxblocks  1
+
+4 x File Copy 4096 bufsize 8000 maxblocks  1
+
+4 x Pipe Throughput  1 2 3
+
+4 x Pipe-based Context Switching  1 2 3
+
+4 x Process Creation  1
+
+4 x System Call Overhead  1 2 3
+
+4 x Shell Scripts (1 concurrent)  1
+
+4 x Shell Scripts (8 concurrent)  1
+
+========================================================================
+   BYTE UNIX Benchmarks (Version 6.0.1)
+
+   System: echo: GNU/Linux
+   OS: GNU/Linux -- 7.0.0-44-generic -- #44~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 20:33:11 UTC 2
+   Machine: x86_64 (x86_64)
+   Language: en_US.utf8 (charmap="UTF-8", collate="UTF-8")
+   CPU 0: 12th Gen Intel(R) Core(TM) i9-12900KF (6374.4 bogomips)
+          Hyper-Threading, x86-64, MMX, Physical Address Ext, SYSENTER/SYSEXIT, SYSCALL/SYSRET, Intel virtualization
+   CPU 1: 12th Gen Intel(R) Core(TM) i9-12900KF (6374.4 bogomips)
+          Hyper-Threading, x86-64, MMX, Physical Address Ext, SYSENTER/SYSEXIT, SYSCALL/SYSRET, Intel virtualization
+   CPU 2: 12th Gen Intel(R) Core(TM) i9-12900KF (6374.4 bogomips)
+          Hyper-Threading, x86-64, MMX, Physical Address Ext, SYSENTER/SYSEXIT, SYSCALL/SYSRET, Intel virtualization
+   CPU 3: 12th Gen Intel(R) Core(TM) i9-12900KF (6374.4 bogomips)
+          Hyper-Threading, x86-64, MMX, Physical Address Ext, SYSENTER/SYSEXIT, SYSCALL/SYSRET, Intel virtualization
+   CPU 4: 12th Gen Intel(R) Core(TM) i9-12900KF (6374.4 bogomips)
+          Hyper-Threading, x86-64, MMX, Physical Address Ext, SYSENTER/SYSEXIT, SYSCALL/SYSRET, Intel virtualization
+   CPU 5: 12th Gen Intel(R) Core(TM) i9-12900KF (6374.4 bogomips)
+          Hyper-Threading, x86-64, MMX, Physical Address Ext, SYSENTER/SYSEXIT, SYSCALL/SYSRET, Intel virtualization
+   CPU 6: 12th Gen Intel(R) Core(TM) i9-12900KF (6374.4 bogomips)
+          Hyper-Threading, x86-64, MMX, Physical Address Ext, SYSENTER/SYSEXIT, SYSCALL/SYSRET, Intel virtualization
+   CPU 7: 12th Gen Intel(R) Core(TM) i9-12900KF (6374.4 bogomips)
+          Hyper-Threading, x86-64, MMX, Physical Address Ext, SYSENTER/SYSEXIT, SYSCALL/SYSRET, Intel virtualization
+   CPU 8: 12th Gen Intel(R) Core(TM) i9-12900KF (6374.4 bogomips)
+          Hyper-Threading, x86-64, MMX, Physical Address Ext, SYSENTER/SYSEXIT, SYSCALL/SYSRET, Intel virtualization
+   CPU 9: 12th Gen Intel(R) Core(TM) i9-12900KF (6374.4 bogomips)
+          Hyper-Threading, x86-64, MMX, Physical Address Ext, SYSENTER/SYSEXIT, SYSCALL/SYSRET, Intel virtualization
+   CPU 10: 12th Gen Intel(R) Core(TM) i9-12900KF (6374.4 bogomips)
+          Hyper-Threading, x86-64, MMX, Physical Address Ext, SYSENTER/SYSEXIT, SYSCALL/SYSRET, Intel virtualization
+   CPU 11: 12th Gen Intel(R) Core(TM) i9-12900KF (6374.4 bogomips)
+          Hyper-Threading, x86-64, MMX, Physical Address Ext, SYSENTER/SYSEXIT, SYSCALL/SYSRET, Intel virtualization
+   CPU 12: 12th Gen Intel(R) Core(TM) i9-12900KF (6374.4 bogomips)
+          Hyper-Threading, x86-64, MMX, Physical Address Ext, SYSENTER/SYSEXIT, SYSCALL/SYSRET, Intel virtualization
+   CPU 13: 12th Gen Intel(R) Core(TM) i9-12900KF (6374.4 bogomips)
+          Hyper-Threading, x86-64, MMX, Physical Address Ext, SYSENTER/SYSEXIT, SYSCALL/SYSRET, Intel virtualization
+   CPU 14: 12th Gen Intel(R) Core(TM) i9-12900KF (6374.4 bogomips)
+          Hyper-Threading, x86-64, MMX, Physical Address Ext, SYSENTER/SYSEXIT, SYSCALL/SYSRET, Intel virtualization
+   CPU 15: 12th Gen Intel(R) Core(TM) i9-12900KF (6374.4 bogomips)
+          Hyper-Threading, x86-64, MMX, Physical Address Ext, SYSENTER/SYSEXIT, SYSCALL/SYSRET, Intel virtualization
+   CPU 16: 12th Gen Intel(R) Core(TM) i9-12900KF (6374.4 bogomips)
+          Hyper-Threading, x86-64, MMX, Physical Address Ext, SYSENTER/SYSEXIT, SYSCALL/SYSRET, Intel virtualization
+   CPU 17: 12th Gen Intel(R) Core(TM) i9-12900KF (6374.4 bogomips)
+          Hyper-Threading, x86-64, MMX, Physical Address Ext, SYSENTER/SYSEXIT, SYSCALL/SYSRET, Intel virtualization
+   CPU 18: 12th Gen Intel(R) Core(TM) i9-12900KF (6374.4 bogomips)
+          Hyper-Threading, x86-64, MMX, Physical Address Ext, SYSENTER/SYSEXIT, SYSCALL/SYSRET, Intel virtualization
+   CPU 19: 12th Gen Intel(R) Core(TM) i9-12900KF (6374.4 bogomips)
+          Hyper-Threading, x86-64, MMX, Physical Address Ext, SYSENTER/SYSEXIT, SYSCALL/SYSRET, Intel virtualization
+   CPU 20: 12th Gen Intel(R) Core(TM) i9-12900KF (6374.4 bogomips)
+          Hyper-Threading, x86-64, MMX, Physical Address Ext, SYSENTER/SYSEXIT, SYSCALL/SYSRET, Intel virtualization
+   CPU 21: 12th Gen Intel(R) Core(TM) i9-12900KF (6374.4 bogomips)
+          Hyper-Threading, x86-64, MMX, Physical Address Ext, SYSENTER/SYSEXIT, SYSCALL/SYSRET, Intel virtualization
+   CPU 22: 12th Gen Intel(R) Core(TM) i9-12900KF (6374.4 bogomips)
+          Hyper-Threading, x86-64, MMX, Physical Address Ext, SYSENTER/SYSEXIT, SYSCALL/SYSRET, Intel virtualization
+   CPU 23: 12th Gen Intel(R) Core(TM) i9-12900KF (6374.4 bogomips)
+          Hyper-Threading, x86-64, MMX, Physical Address Ext, SYSENTER/SYSEXIT, SYSCALL/SYSRET, Intel virtualization
+   22:30:50 up 1 day,  2:36,  0 user,  load average: 2.62, 0.97, 0.70; runlevel 
+
+------------------------------------------------------------------------
+Benchmark Run: Tue Dec 08 2026 22:30:50 - 22:39:47
+24 CPUs in system; running 1 parallel copy of tests
+
+Dhrystone 2 using register variables       79723518.6 lps   (10.0 s, 2 samples)
+Double-Precision Whetstone                    12220.2 MWIPS (9.9 s, 2 samples)
+Execl Throughput                               7317.9 lps   (30.0 s, 1 samples)
+File Copy 1024 bufsize 2000 maxblocks       1708949.0 KBps  (30.0 s, 1 samples)
+File Copy 256 bufsize 500 maxblocks          455652.0 KBps  (30.0 s, 1 samples)
+File Copy 4096 bufsize 8000 maxblocks       5248346.0 KBps  (30.0 s, 1 samples)
+Pipe Throughput                             3540628.2 lps   (10.0 s, 2 samples)
+Pipe-based Context Switching                 352408.2 lps   (10.0 s, 2 samples)
+Process Creation                              19010.8 lps   (30.0 s, 1 samples)
+Shell Scripts (1 concurrent)                  22476.1 lpm   (60.0 s, 1 samples)
+Shell Scripts (8 concurrent)                   5664.0 lpm   (60.0 s, 1 samples)
+System Call Overhead                        2541270.7 lps   (10.0 s, 2 samples)
+
+System Benchmarks Index Values               BASELINE       RESULT    INDEX
+Dhrystone 2 using register variables         116700.0   79723518.6   6831.5
+Double-Precision Whetstone                       55.0      12220.2   2221.9
+Execl Throughput                                 43.0       7317.9   1701.8
+File Copy 1024 bufsize 2000 maxblocks          3960.0    1708949.0   4315.5
+File Copy 256 bufsize 500 maxblocks            1655.0     455652.0   2753.2
+File Copy 4096 bufsize 8000 maxblocks          5800.0    5248346.0   9048.9
+Pipe Throughput                               12440.0    3540628.2   2846.2
+Pipe-based Context Switching                   4000.0     352408.2    881.0
+Process Creation                                126.0      19010.8   1508.8
+Shell Scripts (1 concurrent)                     42.4      22476.1   5301.0
+Shell Scripts (8 concurrent)                      6.0       5664.0   9440.0
+System Call Overhead                          15000.0    2541270.7   1694.2
+                                                                   ========
+System Benchmarks Index Score                                        3132.0
+
+------------------------------------------------------------------------
+Benchmark Run: Tue Dec 08 2026 22:39:47 - 22:48:43
+24 CPUs in system; running 4 parallel copies of tests
+
+Dhrystone 2 using register variables      279165956.1 lps   (10.0 s, 2 samples)
+Double-Precision Whetstone                    43733.8 MWIPS (10.0 s, 2 samples)
+Execl Throughput                              18067.7 lps   (30.0 s, 1 samples)
+File Copy 1024 bufsize 2000 maxblocks       3799240.0 KBps  (30.0 s, 1 samples)
+File Copy 256 bufsize 500 maxblocks          981205.0 KBps  (30.0 s, 1 samples)
+File Copy 4096 bufsize 8000 maxblocks       9977611.0 KBps  (30.0 s, 1 samples)
+Pipe Throughput                             8019369.8 lps   (10.0 s, 2 samples)
+Pipe-based Context Switching                1400595.1 lps   (10.0 s, 2 samples)
+Process Creation                              52875.9 lps   (30.0 s, 1 samples)
+Shell Scripts (1 concurrent)                  44404.1 lpm   (60.0 s, 1 samples)
+Shell Scripts (8 concurrent)                   5938.9 lpm   (60.0 s, 1 samples)
+System Call Overhead                        7747500.8 lps   (10.0 s, 2 samples)
+
+System Benchmarks Index Values               BASELINE       RESULT    INDEX
+Dhrystone 2 using register variables         116700.0  279165956.1  23921.7
+Double-Precision Whetstone                       55.0      43733.8   7951.6
+Execl Throughput                                 43.0      18067.7   4201.8
+File Copy 1024 bufsize 2000 maxblocks          3960.0    3799240.0   9594.0
+File Copy 256 bufsize 500 maxblocks            1655.0     981205.0   5928.7
+File Copy 4096 bufsize 8000 maxblocks          5800.0    9977611.0  17202.8
+Pipe Throughput                               12440.0    8019369.8   6446.4
+Pipe-based Context Switching                   4000.0    1400595.1   3501.5
+Process Creation                                126.0      52875.9   4196.5
+Shell Scripts (1 concurrent)                     42.4      44404.1  10472.7
+Shell Scripts (8 concurrent)                      6.0       5938.9   9898.1
+System Call Overhead                          15000.0    7747500.8   5165.0
+                                                                   ========
+System Benchmarks Index Score                                        7641.8
+
