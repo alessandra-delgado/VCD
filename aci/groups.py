@@ -25,6 +25,7 @@ if sys.argv[1] == "iperf":
         ["timeout", "57600", "bash", "-c", "while true; do iperf3 -s; sleep 1; done"], 2, cpu=1, port=5201)])
 else:
     side = lambda n: ["bash", "/scripts/sidecar.sh", n]
+    sc = {"SCENARIOS": E["SCENARIOS"]}          # the sidecars need to know which test runs
     shared = {"scripts": "/scripts", "ctl": "/ctl"}
     bench_env = {"PREFIX": E["PREFIX"], "SCENARIOS": E["SCENARIOS"], "IPERF_SERVER": E["IPERF_SERVER"], "TESTDIR": "/data",
                  "NOTES": f"Azure Container Instances, {E['LOC']}, bench 4 vCPU 8 GB, app 0.5 vCPU 2 GB, db 0.3 vCPU 2 GB, load 0.2 vCPU 0.5 GB"}
@@ -35,13 +36,13 @@ else:
     g = group("vcd-bench", 8080, [
         container("bench", E["BENCH_IMAGE"], ["bash", "/scripts/bench-run.sh"], 8, cpu=4, env=bench_env,
                   mounts={**shared, "data": "/data", "results": "/bench/results"}),
-        container("app", E["APP_IMAGE"], side("app"), 2, cpu=0.5, mounts=shared, port=8080, env={
+        container("app", E["APP_IMAGE"], side("app"), 2, cpu=0.5, mounts=shared, port=8080, env={**sc,
             "SPRING_DATASOURCE_URL": "jdbc:mysql://127.0.0.1:3306/authdb?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC",
             "SPRING_DATASOURCE_USERNAME": "appuser", "SPRING_DATASOURCE_PASSWORD": "apppassword"}),
-        container("db", "mysql:8.3", side("db"), 2, cpu=0.3, mounts=shared, env={
+        container("db", "mysql:8.3", side("db"), 2, cpu=0.3, mounts=shared, env={**sc,
             "MYSQL_ROOT_PASSWORD": "rootpassword", "MYSQL_DATABASE": "authdb",
             "MYSQL_USER": "appuser", "MYSQL_PASSWORD": "apppassword"}),
-        container("load", E["APP_IMAGE"], side("load"), 0.5, cpu=0.2, mounts=shared),
+        container("load", E["APP_IMAGE"], side("load"), 0.5, cpu=0.2, mounts=shared, env=sc),
     ], [{"name": "ctl", "emptyDir": {}}, {"name": "data", "emptyDir": {}},
         {"name": "scripts", "secret": {"bench-run.sh": script("aci/bench-run.sh"),
                                        "sidecar.sh": script("aci/sidecar.sh"), "load.sh": script("load.sh")}},

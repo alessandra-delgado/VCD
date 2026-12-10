@@ -23,16 +23,19 @@ scenario() {   # name description
 }
 trap 'touch /ctl/stop-load /ctl/stop-app' EXIT
 
-for _ in $(seq 100); do port_open 8080 && break; sleep 3; done
-port_open 8080 || { log "ALL DONE, FAILED: the app never started"; exit 1; }
 want() { [[ " ${SCENARIOS:-load app solo} " == *" $1 "* ]]; }
+if want load || want app; then      # solo alone: app and db are created already stopped, nothing to wait for
+  for _ in $(seq 100); do port_open 8080 && break; sleep 3; done
+  port_open 8080 || { log "ALL DONE, FAILED: the app never started"; exit 1; }
+fi
 
 if want load; then
   touch /ctl/start-load; sleep 60
   scenario load "app+db running, load.sh active"
 fi
 
-touch /ctl/stop-load; sleep 120      # /stressing threads outlive load.sh by up to 60 s
+touch /ctl/stop-load
+want load && sleep 120               # /stressing threads outlive load.sh by up to 60 s
 if want app; then
   port_open 8080 || { log "app is not running"; BAD="$BAD app-died"; }
   scenario app "app+db running, no load"

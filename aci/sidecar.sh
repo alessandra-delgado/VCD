@@ -3,6 +3,8 @@
 # Waits for what it depends on, starts the service, and ends the container when /ctl/stop-* appears.
 MAX=$((16 * 3600))     # never outlive this, even if the bench container crashes
 port_open() { (exec 3<>"/dev/tcp/127.0.0.1/$1") 2>/dev/null; }
+# in the solo test the app, db and load containers exist but never start their service
+if [ "${SCENARIOS:-}" = solo ]; then echo "$1 not started: solo test"; exit 0; fi
 case "$1" in
   db)   stop=/ctl/stop-app;  docker-entrypoint.sh mysqld & ;;      # no setsid in the mysql image
   app)  stop=/ctl/stop-app;  until port_open 3306; do sleep 2; done

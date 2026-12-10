@@ -1,0 +1,405 @@
+>> Preflight checks
+   client: iperf 3.16 (cJSON 1.7.15)
+   ok: iperf3 server at 10.20.0.239 answers
+   (no CPU power profile exposed here, typical inside a VM: check skipped)
+   ok: 47 GB free on /data
+   ok: fio engine libaio works
+>> Warm-up network (TCP 10 s, discarded)
+>> Repetition 1/5
+   cpu: sysbench 1 thread(s)...
+   cpu: sysbench 4 thread(s)...
+   unixbench (-i 3, 1 and 4 copies) - takes a long time (tens of minutes)...
+make all
+make[1]: Entering directory '/opt/byte-unixbench/UnixBench'
+make distr
+make[2]: Entering directory '/opt/byte-unixbench/UnixBench'
+Checking distribution of files
+./pgms  exists
+./src  exists
+./testdir  exists
+./tmp  exists
+./results  exists
+make[2]: Leaving directory '/opt/byte-unixbench/UnixBench'
+make programs
+make[2]: Entering directory '/opt/byte-unixbench/UnixBench'
+make[2]: Nothing to be done for 'programs'.
+make[2]: Leaving directory '/opt/byte-unixbench/UnixBench'
+make[1]: Leaving directory '/opt/byte-unixbench/UnixBench'
+sh: 1: 3dinfo: not found
+
+
+
+
+------------------------------------------------------------------------------
+------------------------------------------------------------------------------
+
+
+1 x Dhrystone 2 using register variables  1 2 3
+
+1 x Double-Precision Whetstone  1 2 3
+
+1 x Execl Throughput  1
+
+1 x File Copy 1024 bufsize 2000 maxblocks  1
+
+1 x File Copy 256 bufsize 500 maxblocks  1
+
+1 x File Copy 4096 bufsize 8000 maxblocks  1
+
+1 x Pipe Throughput  1 2 3
+
+1 x Pipe-based Context Switching  1 2 3
+
+1 x Process Creation  1
+
+1 x System Call Overhead  1 2 3
+
+1 x Shell Scripts (1 concurrent)  1
+
+1 x Shell Scripts (8 concurrent)  1
+
+4 x Dhrystone 2 using register variables  1 2 3
+
+4 x Double-Precision Whetstone  1 2 3
+
+4 x Execl Throughput  1
+
+4 x File Copy 1024 bufsize 2000 maxblocks  1
+
+4 x File Copy 256 bufsize 500 maxblocks  1
+
+4 x File Copy 4096 bufsize 8000 maxblocks  1
+
+4 x Pipe Throughput  1 2 3
+
+4 x Pipe-based Context Switching  1 2 3
+
+4 x Process Creation  1
+
+4 x System Call Overhead  1 2 3
+
+4 x Shell Scripts (1 concurrent)  1
+
+4 x Shell Scripts (8 concurrent)  1
+
+========================================================================
+
+
+------------------------------------------------------------------------
+Benchmark Run: Wed Dec 09 2026 22:47:01 - 22:55:59
+5 CPUs in system; running 1 parallel copy of tests
+
+Dhrystone 2 using register variables       48550330.0 lps   (10.0 s, 2 samples)
+Double-Precision Whetstone                     7747.5 MWIPS (9.9 s, 2 samples)
+Execl Throughput                               2201.8 lps   (30.0 s, 1 samples)
+File Copy 1024 bufsize 2000 maxblocks       1061586.0 KBps  (30.0 s, 1 samples)
+File Copy 256 bufsize 500 maxblocks          293365.0 KBps  (30.0 s, 1 samples)
+File Copy 4096 bufsize 8000 maxblocks       3414945.0 KBps  (30.0 s, 1 samples)
+Pipe Throughput                             2547494.0 lps   (10.0 s, 2 samples)
+Pipe-based Context Switching                  19022.7 lps   (10.0 s, 2 samples)
+Process Creation                               7121.9 lps   (30.0 s, 1 samples)
+Shell Scripts (1 concurrent)                   8754.1 lpm   (60.0 s, 1 samples)
+Shell Scripts (8 concurrent)                   2431.2 lpm   (60.0 s, 1 samples)
+System Call Overhead                        2508631.7 lps   (10.0 s, 2 samples)
+
+System Benchmarks Index Values               BASELINE       RESULT    INDEX
+Dhrystone 2 using register variables         116700.0   48550330.0   4160.3
+Double-Precision Whetstone                       55.0       7747.5   1408.6
+Execl Throughput                                 43.0       2201.8    512.0
+File Copy 1024 bufsize 2000 maxblocks          3960.0    1061586.0   2680.8
+File Copy 256 bufsize 500 maxblocks            1655.0     293365.0   1772.6
+File Copy 4096 bufsize 8000 maxblocks          5800.0    3414945.0   5887.8
+Pipe Throughput                               12440.0    2547494.0   2047.8
+Pipe-based Context Switching                   4000.0      19022.7     47.6
+Process Creation                                126.0       7121.9    565.2
+Shell Scripts (1 concurrent)                     42.4       8754.1   2064.7
+Shell Scripts (8 concurrent)                      6.0       2431.2   4052.0
+System Call Overhead                          15000.0    2508631.7   1672.4
+System Benchmarks Index Score                                        1415.4
+
+------------------------------------------------------------------------
+Benchmark Run: Wed Dec 09 2026 22:55:59 - 23:04:59
+5 CPUs in system; running 4 parallel copies of tests
+
+Dhrystone 2 using register variables      105961405.3 lps   (10.0 s, 2 samples)
+Double-Precision Whetstone                    26726.9 MWIPS (10.0 s, 2 samples)
+Execl Throughput                               5705.6 lps   (30.0 s, 1 samples)
+File Copy 1024 bufsize 2000 maxblocks       2314482.0 KBps  (30.0 s, 1 samples)
+File Copy 256 bufsize 500 maxblocks          606650.0 KBps  (30.0 s, 1 samples)
+File Copy 4096 bufsize 8000 maxblocks       6235887.0 KBps  (30.0 s, 1 samples)
+Pipe Throughput                             6076715.2 lps   (10.0 s, 2 samples)
+Pipe-based Context Switching                 800343.0 lps   (10.0 s, 2 samples)
+Process Creation                              19155.2 lps   (30.0 s, 1 samples)
+Shell Scripts (1 concurrent)                  19011.7 lpm   (60.0 s, 1 samples)
+Shell Scripts (8 concurrent)                   2415.2 lpm   (60.1 s, 1 samples)
+System Call Overhead                        7087382.4 lps   (10.0 s, 2 samples)
+
+System Benchmarks Index Values               BASELINE       RESULT    INDEX
+Dhrystone 2 using register variables         116700.0  105961405.3   9079.8
+Double-Precision Whetstone                       55.0      26726.9   4859.4
+Execl Throughput                                 43.0       5705.6   1326.9
+File Copy 1024 bufsize 2000 maxblocks          3960.0    2314482.0   5844.7
+File Copy 256 bufsize 500 maxblocks            1655.0     606650.0   3665.6
+File Copy 4096 bufsize 8000 maxblocks          5800.0    6235887.0  10751.5
+Pipe Throughput                               12440.0    6076715.2   4884.8
+Pipe-based Context Switching                   4000.0     800343.0   2000.9
+Process Creation                                126.0      19155.2   1520.3
+Shell Scripts (1 concurrent)                     42.4      19011.7   4483.9
+Shell Scripts (8 concurrent)                      6.0       2415.2   4025.3
+System Call Overhead                          15000.0    7087382.4   4724.9
+System Benchmarks Index Score                                        4006.1
+
+   mem: sysbench read 1 thread(s)...
+   mem: sysbench read 4 thread(s)...
+   mem: sysbench write 1 thread(s)...
+   mem: sysbench write 4 thread(s)...
+   mem: STREAM 1 thread(s) (pinned)...
+   mem: STREAM 4 thread(s) (pinned)...
+   disk: fio fio_seq_read_q8...
+   disk: fio fio_seq_write_q8...
+   disk: fio fio_seq_read_q1...
+   disk: fio fio_seq_write_q1...
+   disk: fio fio_rand_read_qd32...
+   disk: fio fio_rand_write_qd32...
+   disk: fio fio_rand_read_qd1...
+   disk: fio fio_rand_write_fsync...
+   disk: iozone (4 threads, 2g each, record 1m)...
+   net: TCP (client -> server)...
+   net: TCP reverse (server -> client)...
+   net: UDP 500M...
+   net: UDP 800M...
+   net: UDP 1G...
+   net: ping x100...
+>> Repetition 2/5
+   cpu: sysbench 1 thread(s)...
+   cpu: sysbench 4 thread(s)...
+   mem: sysbench read 1 thread(s)...
+   mem: sysbench read 4 thread(s)...
+   mem: sysbench write 1 thread(s)...
+   mem: sysbench write 4 thread(s)...
+   mem: STREAM 1 thread(s) (pinned)...
+   mem: STREAM 4 thread(s) (pinned)...
+   disk: fio fio_seq_read_q8...
+   disk: fio fio_seq_write_q8...
+   disk: fio fio_seq_read_q1...
+   disk: fio fio_seq_write_q1...
+   disk: fio fio_rand_read_qd32...
+   disk: fio fio_rand_write_qd32...
+   disk: fio fio_rand_read_qd1...
+   disk: fio fio_rand_write_fsync...
+   disk: iozone (4 threads, 2g each, record 1m)...
+   net: TCP (client -> server)...
+   net: TCP reverse (server -> client)...
+   net: UDP 500M...
+   net: UDP 800M...
+   net: UDP 1G...
+   net: ping x100...
+>> Repetition 3/5
+   cpu: sysbench 1 thread(s)...
+   cpu: sysbench 4 thread(s)...
+   mem: sysbench read 1 thread(s)...
+   mem: sysbench read 4 thread(s)...
+   mem: sysbench write 1 thread(s)...
+   mem: sysbench write 4 thread(s)...
+   mem: STREAM 1 thread(s) (pinned)...
+   mem: STREAM 4 thread(s) (pinned)...
+   disk: fio fio_seq_read_q8...
+   disk: fio fio_seq_write_q8...
+   disk: fio fio_seq_read_q1...
+   disk: fio fio_seq_write_q1...
+   disk: fio fio_rand_read_qd32...
+   disk: fio fio_rand_write_qd32...
+   disk: fio fio_rand_read_qd1...
+   disk: fio fio_rand_write_fsync...
+   disk: iozone (4 threads, 2g each, record 1m)...
+   net: TCP (client -> server)...
+   net: TCP reverse (server -> client)...
+   net: UDP 500M...
+   net: UDP 800M...
+   net: UDP 1G...
+   net: ping x100...
+>> Repetition 4/5
+   cpu: sysbench 1 thread(s)...
+   cpu: sysbench 4 thread(s)...
+   mem: sysbench read 1 thread(s)...
+   mem: sysbench read 4 thread(s)...
+   mem: sysbench write 1 thread(s)...
+   mem: sysbench write 4 thread(s)...
+   mem: STREAM 1 thread(s) (pinned)...
+   mem: STREAM 4 thread(s) (pinned)...
+   disk: fio fio_seq_read_q8...
+   disk: fio fio_seq_write_q8...
+   disk: fio fio_seq_read_q1...
+   disk: fio fio_seq_write_q1...
+   disk: fio fio_rand_read_qd32...
+   disk: fio fio_rand_write_qd32...
+   disk: fio fio_rand_read_qd1...
+   disk: fio fio_rand_write_fsync...
+   disk: iozone (4 threads, 2g each, record 1m)...
+   net: TCP (client -> server)...
+   net: TCP reverse (server -> client)...
+   net: UDP 500M...
+   net: UDP 800M...
+   net: UDP 1G...
+   net: ping x100...
+>> Repetition 5/5
+   cpu: sysbench 1 thread(s)...
+   cpu: sysbench 4 thread(s)...
+   mem: sysbench read 1 thread(s)...
+   mem: sysbench read 4 thread(s)...
+   mem: sysbench write 1 thread(s)...
+   mem: sysbench write 4 thread(s)...
+   mem: STREAM 1 thread(s) (pinned)...
+   mem: STREAM 4 thread(s) (pinned)...
+   disk: fio fio_seq_read_q8...
+   disk: fio fio_seq_write_q8...
+   disk: fio fio_seq_read_q1...
+   disk: fio fio_seq_write_q1...
+   disk: fio fio_rand_read_qd32...
+   disk: fio fio_rand_write_qd32...
+   disk: fio fio_rand_read_qd1...
+   disk: fio fio_rand_write_fsync...
+   disk: iozone (4 threads, 2g each, record 1m)...
+   net: TCP (client -> server)...
+   net: TCP reverse (server -> client)...
+   net: UDP 500M...
+   net: UDP 800M...
+   net: UDP 1G...
+   net: ping x100...
+
+test                     metric                 n           mean       stdev     cv%
+cpu_t1                   events_per_sec         5       1077.370      36.265    3.37
+cpu_t1                   lat_avg_ms             5          0.929       0.032    3.50
+cpu_t1                   lat_p95_ms             5          1.088       0.173   15.92
+cpu_t1                   steal_pct              5          0.000       0.000    0.00
+cpu_t4                   events_per_sec         5       2234.996      37.350    1.67
+cpu_t4                   lat_avg_ms             5          1.789       0.030    1.69
+cpu_t4                   lat_p95_ms             5          2.142       0.176    8.20
+cpu_t4                   steal_pct              5          0.000       0.000    0.00
+fio_rand_read_qd1        bw_MBps                5         14.454       0.797    5.51
+fio_rand_read_qd1        clat_mean_us           5        276.532      14.391    5.20
+fio_rand_read_qd1        clat_p99_us            5        680.755     485.297   71.29
+fio_rand_read_qd1        iops                   5       3528.887     194.561    5.51
+fio_rand_read_qd32       bw_MBps                5        143.482       8.840    6.16
+fio_rand_read_qd32       clat_mean_us           5        909.307      56.734    6.24
+fio_rand_read_qd32       clat_p99_us            5       7471.104    1231.310   16.48
+fio_rand_read_qd32       iops                   5      35026.738    2158.276    6.16
+fio_rand_write_fsync     bw_MBps                5          0.727       0.041    5.62
+fio_rand_write_fsync     clat_mean_us           5       1843.259     127.986    6.94
+fio_rand_write_fsync     clat_p99_us            5       8434.483    1932.006   22.91
+fio_rand_write_fsync     fsync_lat_mean_us      5       5625.180     340.864    6.06
+fio_rand_write_fsync     fsync_lat_p99_us       5      23776.461    2075.744    8.73
+fio_rand_write_fsync     iops                   5        177.601       9.986    5.62
+fio_rand_write_qd32      bw_MBps                5          2.224       0.062    2.77
+fio_rand_write_qd32      clat_mean_us           5      59252.943    1687.181    2.85
+fio_rand_write_qd32      clat_p99_us            5     110624.768       0.000    0.00
+fio_rand_write_qd32      iops                   5        539.947      15.053    2.79
+fio_seq_read_q1          bw_MBps                5        814.766       2.329    0.29
+fio_seq_read_q8          bw_MBps                5        813.405       2.423    0.30
+fio_seq_write_q1         bw_MBps                5         99.658       0.916    0.92
+fio_seq_write_q8         bw_MBps                5        100.882       0.652    0.65
+iozone                   initial_writers_MiBps   5         93.528       0.929    0.99
+iozone                   mixed_workload_MiBps   5        410.603       5.879    1.43
+iozone                   random_readers_MiBps   5        799.626       0.851    0.11
+iozone                   random_writers_MiBps   5         92.599       0.321    0.35
+iozone                   re_readers_MiBps       5        793.699      11.517    1.45
+iozone                   readers_MiBps          5        788.672      12.229    1.55
+iozone                   reverse_readers_MiBps   5        791.982      16.081    2.03
+iozone                   rewriters_MiBps        5         93.462       0.644    0.69
+iozone                   stride_readers_MiBps   5        798.070       2.213    0.28
+mem_read_t1              throughput_MiBps       5      11007.642     489.997    4.45
+mem_read_t4              throughput_MiBps       5      27125.600    1027.199    3.79
+mem_write_t1             throughput_MiBps       5      10157.456     232.687    2.29
+mem_write_t4             throughput_MiBps       5      22668.266     402.379    1.78
+net_ping                 loss_pct               5          0.000       0.000    0.00
+net_ping                 rtt_avg_ms             5          2.384       0.215    9.03
+net_ping                 rtt_max_ms             5         10.942       3.713   33.94
+net_ping                 rtt_mdev_ms            5          1.442       0.513   35.58
+net_ping                 rtt_min_ms             5          1.397       0.041    2.94
+net_tcp                  client_cpu_pct         5         15.097       4.496   29.78
+net_tcp                  retransmits            5       1736.000     844.782   48.66
+net_tcp                  server_cpu_pct         5         10.391       1.255   12.08
+net_tcp                  throughput_Mbps        5       9656.972    1191.230   12.34
+net_tcp_rev              client_cpu_pct         5         20.895       1.940    9.29
+net_tcp_rev              retransmits            5       1652.600    1190.137   72.02
+net_tcp_rev              server_cpu_pct         5         12.343       1.655   13.41
+net_tcp_rev              throughput_Mbps        5      11013.148     920.481    8.36
+net_udp_1G               client_cpu_pct         5         91.864       4.322    4.71
+net_udp_1G               jitter_ms              5          0.003       0.002   68.00
+net_udp_1G               loss_pct               5         12.894       1.034    8.02
+net_udp_1G               sent_Mbps              5        999.981       0.002    0.00
+net_udp_1G               server_cpu_pct         5         27.466       0.406    1.48
+net_udp_1G               throughput_Mbps        5        871.016      10.355    1.19
+net_udp_500M             client_cpu_pct         5        100.353       0.848    0.85
+net_udp_500M             jitter_ms              5          0.003       0.000   13.74
+net_udp_500M             loss_pct               5          5.071       0.343    6.76
+net_udp_500M             sent_Mbps              5        499.990       0.001    0.00
+net_udp_500M             server_cpu_pct         5         17.572       0.866    4.93
+net_udp_500M             throughput_Mbps        5        474.627       1.720    0.36
+net_udp_800M             client_cpu_pct         5         97.131       4.499    4.63
+net_udp_800M             jitter_ms              5          0.003       0.003   83.96
+net_udp_800M             loss_pct               5          9.808       0.836    8.52
+net_udp_800M             sent_Mbps              5        799.985       0.003    0.00
+net_udp_800M             server_cpu_pct         5         22.332       0.690    3.09
+net_udp_800M             throughput_Mbps        5        721.509       6.686    0.93
+stream_t1                add_best_MBps          5      14906.380      32.774    0.22
+stream_t1                copy_best_MBps         5      24576.240     502.783    2.05
+stream_t1                scale_best_MBps        5      13946.700     100.653    0.72
+stream_t1                triad_best_MBps        5      14855.520      39.483    0.27
+stream_t4                add_best_MBps          5      32181.900    1442.474    4.48
+stream_t4                copy_best_MBps         5      47191.700    5789.455   12.27
+stream_t4                scale_best_MBps        5      30910.100    1120.133    3.62
+stream_t4                triad_best_MBps        5      32134.220    1545.286    4.81
+unixbench                multi_dhrystone_2_using_register_variables_index   1       9079.800       0.000    0.00
+unixbench                multi_dhrystone_2_using_register_variables_result_lps   1  105961405.300       0.000    0.00
+unixbench                multi_double_precision_whetstone_index   1       4859.400       0.000    0.00
+unixbench                multi_double_precision_whetstone_result_mwips   1      26726.900       0.000    0.00
+unixbench                multi_execl_throughput_index   1       1326.900       0.000    0.00
+unixbench                multi_execl_throughput_result_lps   1       5705.600       0.000    0.00
+unixbench                multi_file_copy_1024_bufsize_2000_maxblocks_index   1       5844.700       0.000    0.00
+unixbench                multi_file_copy_1024_bufsize_2000_maxblocks_result_kbps   1    2314482.000       0.000    0.00
+unixbench                multi_file_copy_256_bufsize_500_maxblocks_index   1       3665.600       0.000    0.00
+unixbench                multi_file_copy_256_bufsize_500_maxblocks_result_kbps   1     606650.000       0.000    0.00
+unixbench                multi_file_copy_4096_bufsize_8000_maxblocks_index   1      10751.500       0.000    0.00
+unixbench                multi_file_copy_4096_bufsize_8000_maxblocks_result_kbps   1    6235887.000       0.000    0.00
+unixbench                multi_pipe_based_context_switching_index   1       2000.900       0.000    0.00
+unixbench                multi_pipe_based_context_switching_result_lps   1     800343.000       0.000    0.00
+unixbench                multi_pipe_throughput_index   1       4884.800       0.000    0.00
+unixbench                multi_pipe_throughput_result_lps   1    6076715.200       0.000    0.00
+unixbench                multi_process_creation_index   1       1520.300       0.000    0.00
+unixbench                multi_process_creation_result_lps   1      19155.200       0.000    0.00
+unixbench                multi_score            1       4006.100       0.000    0.00
+unixbench                multi_shell_scripts_1_concurrent_index   1       4483.900       0.000    0.00
+unixbench                multi_shell_scripts_1_concurrent_result_lpm   1      19011.700       0.000    0.00
+unixbench                multi_shell_scripts_8_concurrent_index   1       4025.300       0.000    0.00
+unixbench                multi_shell_scripts_8_concurrent_result_lpm   1       2415.200       0.000    0.00
+unixbench                multi_system_call_overhead_index   1       4724.900       0.000    0.00
+unixbench                multi_system_call_overhead_result_lps   1    7087382.400       0.000    0.00
+unixbench                single_dhrystone_2_using_register_variables_index   1       4160.300       0.000    0.00
+unixbench                single_dhrystone_2_using_register_variables_result_lps   1   48550330.000       0.000    0.00
+unixbench                single_double_precision_whetstone_index   1       1408.600       0.000    0.00
+unixbench                single_double_precision_whetstone_result_mwips   1       7747.500       0.000    0.00
+unixbench                single_execl_throughput_index   1        512.000       0.000    0.00
+unixbench                single_execl_throughput_result_lps   1       2201.800       0.000    0.00
+unixbench                single_file_copy_1024_bufsize_2000_maxblocks_index   1       2680.800       0.000    0.00
+unixbench                single_file_copy_1024_bufsize_2000_maxblocks_result_kbps   1    1061586.000       0.000    0.00
+unixbench                single_file_copy_256_bufsize_500_maxblocks_index   1       1772.600       0.000    0.00
+unixbench                single_file_copy_256_bufsize_500_maxblocks_result_kbps   1     293365.000       0.000    0.00
+unixbench                single_file_copy_4096_bufsize_8000_maxblocks_index   1       5887.800       0.000    0.00
+unixbench                single_file_copy_4096_bufsize_8000_maxblocks_result_kbps   1    3414945.000       0.000    0.00
+unixbench                single_pipe_based_context_switching_index   1         47.600       0.000    0.00
+unixbench                single_pipe_based_context_switching_result_lps   1      19022.700       0.000    0.00
+unixbench                single_pipe_throughput_index   1       2047.800       0.000    0.00
+unixbench                single_pipe_throughput_result_lps   1    2547494.000       0.000    0.00
+unixbench                single_process_creation_index   1        565.200       0.000    0.00
+unixbench                single_process_creation_result_lps   1       7121.900       0.000    0.00
+unixbench                single_score           1       1415.400       0.000    0.00
+unixbench                single_shell_scripts_1_concurrent_index   1       2064.700       0.000    0.00
+unixbench                single_shell_scripts_1_concurrent_result_lpm   1       8754.100       0.000    0.00
+unixbench                single_shell_scripts_8_concurrent_index   1       4052.000       0.000    0.00
+unixbench                single_shell_scripts_8_concurrent_result_lpm   1       2431.200       0.000    0.00
+unixbench                single_system_call_overhead_index   1       1672.400       0.000    0.00
+unixbench                single_system_call_overhead_result_lps   1    2508631.700       0.000    0.00
+
+Results in: results/aci-solo_20261209_224416 (info.txt, results.csv, summary.csv, raw/)
+Compare:    ./bench.sh compare results/host_[0-9]*_[0-9]* results/aci-solo_[0-9]*_[0-9]*   (use the exact dirs if you have several runs per label)
