@@ -1,0 +1,96 @@
+	Iozone: Performance Test of File I/O
+	        Version $Revision: 3.506 $
+		Compiled for 64 bit mode.
+		Build: linux-AMD64 
+
+	Contributors:William Norcott, Don Capps, Isom Crawford, Kirby Collins
+	             Al Slater, Scott Rhine, Mike Wisner, Ken Goss
+	             Steve Landherr, Brad Smith, Mark Kelly, Dr. Alain CYR,
+	             Randy Dunlap, Mark Montague, Dan Million, Gavin Brebner,
+	             Jean-Marc Zucconi, Jeff Blomberg, Benny Halevy, Dave Boone,
+	             Erik Habbinga, Kris Strecker, Walter Wong, Joshua Root,
+	             Fabrice Bacchella, Zhenghua Xue, Qin Li, Darren Sawyer,
+	             Vangel Bojaxhi, Ben England, Vikentsi Lapa,
+	             Alexey Skidanov, Sudhir Kumar.
+
+	Run began: Thu Dec 10 02:37:53 2026
+
+	File size set to 2097152 kB
+	Record Size 1024 kB
+	Include fsync in write timing
+	O_DIRECT feature enabled
+	Command line used: iozone -t 4 -s 2g -r 1m -i 0 -i 1 -i 2 -i 3 -i 5 -i 8 -e -I -F ioz1 ioz2 ioz3 ioz4
+	Output is in kBytes/sec
+	Time Resolution = 0.000001 seconds.
+	Processor cache size set to 1024 kBytes.
+	Processor cache line size set to 32 bytes.
+	File stride size set to 17 * record size.
+	Throughput test with 4 processes
+	Each process writes a 2097152 kByte file in 1024 kByte records
+
+	Children see throughput for  4 initial writers 	=   97930.73 kB/sec
+	Parent sees throughput for  4 initial writers 	=   97311.63 kB/sec
+	Min throughput per process 			=   24377.76 kB/sec 
+	Max throughput per process 			=   24642.13 kB/sec
+	Avg throughput per process 			=   24482.68 kB/sec
+	Min xfer 					= 2074624.00 kB
+
+	Children see throughput for  4 rewriters 	=   96063.80 kB/sec
+	Parent sees throughput for  4 rewriters 	=   96059.47 kB/sec
+	Min throughput per process 			=   23868.02 kB/sec 
+	Max throughput per process 			=   24165.51 kB/sec
+	Avg throughput per process 			=   24015.95 kB/sec
+	Min xfer 					= 2071552.00 kB
+
+	Children see throughput for  4 readers 		=  809922.56 kB/sec
+	Parent sees throughput for  4 readers 		=  809800.97 kB/sec
+	Min throughput per process 			=  200437.83 kB/sec 
+	Max throughput per process 			=  203739.47 kB/sec
+	Avg throughput per process 			=  202480.64 kB/sec
+	Min xfer 					= 2063360.00 kB
+
+	Children see throughput for 4 re-readers 	=  809744.72 kB/sec
+	Parent sees throughput for 4 re-readers 	=  809693.20 kB/sec
+	Min throughput per process 			=  196848.91 kB/sec 
+	Max throughput per process 			=  205916.61 kB/sec
+	Avg throughput per process 			=  202436.18 kB/sec
+	Min xfer 					= 2004992.00 kB
+
+	Children see throughput for 4 reverse readers 	=  814083.45 kB/sec
+	Parent sees throughput for 4 reverse readers 	=  814003.22 kB/sec
+	Min throughput per process 			=  201638.95 kB/sec 
+	Max throughput per process 			=  206822.52 kB/sec
+	Avg throughput per process 			=  203520.86 kB/sec
+	Min xfer 					= 2044928.00 kB
+
+	Children see throughput for 4 stride readers 	=  819447.94 kB/sec
+	Parent sees throughput for 4 stride readers 	=  819400.33 kB/sec
+	Min throughput per process 			=  202030.38 kB/sec 
+	Max throughput per process 			=  206888.50 kB/sec
+	Avg throughput per process 			=  204861.98 kB/sec
+	Min xfer 					= 2048000.00 kB
+
+	Children see throughput for 4 random readers 	=  813143.94 kB/sec
+	Parent sees throughput for 4 random readers 	=  813081.46 kB/sec
+	Min throughput per process 			=  201379.36 kB/sec 
+	Max throughput per process 			=  204798.06 kB/sec
+	Avg throughput per process 			=  203285.98 kB/sec
+	Min xfer 					= 2062336.00 kB
+
+	Children see throughput for 4 mixed workload 	=  438456.66 kB/sec
+	Parent sees throughput for 4 mixed workload 	=  121825.13 kB/sec
+	Min throughput per process 			=   46998.59 kB/sec 
+	Max throughput per process 			=  174316.27 kB/sec
+	Avg throughput per process 			=  109614.17 kB/sec
+	Min xfer 					=  567296.00 kB
+
+	Children see throughput for 4 random writers 	=   96639.65 kB/sec
+	Parent sees throughput for 4 random writers 	=   96060.23 kB/sec
+	Min throughput per process 			=   23857.03 kB/sec 
+	Max throughput per process 			=   24308.05 kB/sec
+	Avg throughput per process 			=   24159.91 kB/sec
+	Min xfer 					= 2058240.00 kB
+
+
+
+iozone test complete.
